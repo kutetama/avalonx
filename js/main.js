@@ -1,4 +1,4 @@
-// 메뉴·플로팅 버튼·활용 예 슬라이더·문의 보조 기능.
+// 메뉴·플로팅 버튼·문의 보조 기능.
 // 스크립트가 없어도 모든 내용과 링크는 그대로 보이고 쓸 수 있다(점진적 향상).
 (() => {
   const toggle = document.querySelector('.menu-toggle');
@@ -30,30 +30,6 @@
   function update() { quick.classList.toggle('visible', scrollY > innerHeight * 0.6 && !footerVisible); }
   addEventListener('scroll', update, { passive: true });
   update();
-})();
-
-// 활용 예 슬라이더: 스크립트가 없으면 모든 사례가 차례로 보인다
-(() => {
-  const root = document.querySelector('[data-cases]');
-  if (!root) return;
-  const slides = [...root.querySelectorAll('.case')];
-  const count = root.querySelector('.case-count');
-  const dots = [...root.querySelectorAll('.cases-index [data-go]')];
-  const controls = root.querySelector('.case-controls');
-  if (slides.length < 2 || !controls) return;
-  controls.hidden = false;
-  let current = 0;
-  const show = i => {
-    current = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => { s.hidden = n !== current; if (n === current) { s.classList.remove('case-swap'); void s.offsetWidth; s.classList.add('case-swap'); } });
-    dots.forEach((d, n) => d.toggleAttribute('aria-current', n === current));
-    if (count) count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-  };
-  root.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
-  root.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
-  dots.forEach((d, n) => d.addEventListener('click', () => show(n)));
-  root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(current - 1); if (e.key === 'ArrowRight') show(current + 1); });
-  show(0);
 })();
 
 (() => {
