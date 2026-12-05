@@ -58,10 +58,13 @@
 
 (() => {
   const ADDRESS = 'homepage@avalonx.kr';
-  // 제품 페이지에서 ?product=judge 처럼 들어오면 메일 제목에 제품명을 미리 넣는다
+  // 제품 페이지에서 ?product=evaluation-center 처럼 들어오면 메일 제목에 제품명을 미리 넣는다(옛 값 studio·forge·judge·index도 받음)
   const compose = document.querySelector('#compose-email');
   if (compose) {
-    const products = { studio: 'Toaster Studio', forge: 'Toaster Forge', judge: 'Toaster Judge', index: 'Toaster Index', agent: 'Toaster Agent' };
+    const products = {
+      'data-studio': 'Toaster Data Studio', 'training-center': 'Toaster Training Center', 'evaluation-center': 'Toaster Evaluation Center', knowledge: 'Toaster Knowledge', agent: 'Toaster Agent',
+      studio: 'Toaster Data Studio', forge: 'Toaster Training Center', judge: 'Toaster Evaluation Center', index: 'Toaster Knowledge',
+    };
     const product = products[new URLSearchParams(location.search).get('product')];
     const subject = product ? `[AvalonX] ${product} 도입 문의` : '[AvalonX] 도입 문의';
     compose.href = `mailto:${ADDRESS}?subject=${encodeURIComponent(subject)}`;
