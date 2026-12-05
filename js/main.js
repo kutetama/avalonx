@@ -39,6 +39,7 @@
   if (compose) {
     const products = {
       'data-studio': 'Toaster Data Studio', 'training-center': 'Toaster Training Center', 'evaluation-center': 'Toaster Evaluation Center', knowledge: 'Toaster Knowledge', agent: 'Toaster Agent',
+      'ai-gateway': 'Toaster AI Gateway', 'ai-monitoring': 'Toaster AI Monitoring',
       studio: 'Toaster Data Studio', forge: 'Toaster Training Center', judge: 'Toaster Evaluation Center', index: 'Toaster Knowledge',
     };
     const product = products[new URLSearchParams(location.search).get('product')];

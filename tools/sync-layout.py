@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261205b"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신, site.css의 서체 URL에도 반영됨)
+CSS_VERSION = "20261205c"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신, site.css의 서체 URL에도 반영됨)
 
 ASSETS = f"""<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/ax-sans.woff2?v={CSS_VERSION}" as="font" type="font/woff2" crossorigin>
@@ -32,7 +32,7 @@ ASSETS = f"""<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+x
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>"""
 
 NAV = [("toaster", "/toaster", "Toaster"), ("security", "/security", "보안·구축"), ("about", "/about", "회사")]
-PRODUCTS = [("data-studio", "Data Studio"), ("training-center", "Training Center"), ("evaluation-center", "Evaluation Center"), ("knowledge", "Knowledge"), ("agent", "Agent")]
+PRODUCTS = [("data-studio", "Data Studio"), ("training-center", "Training Center"), ("evaluation-center", "Evaluation Center"), ("knowledge", "Knowledge"), ("agent", "Agent"), ("ai-gateway", "AI Gateway"), ("ai-monitoring", "AI Monitoring")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>'
 NE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'

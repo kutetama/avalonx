@@ -6,10 +6,10 @@
  */
 
 /* 서체: 사이트에 쓰인 글자만 남긴 자체 호스팅 서브셋 (tools/subset-fonts.py). SIL OFL 1.1 — assets/fonts/LICENSE.md */
-@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261205b") format("woff2"); font-weight: 45 920; font-display: swap; }
-@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-700.woff2?v=20261205b") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261205b") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "AX Pixel"; src: url("/assets/fonts/ax-pixel.woff2?v=20261205b") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261205c") format("woff2"); font-weight: 45 920; font-display: swap; }
+@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-700.woff2?v=20261205c") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261205c") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "AX Pixel"; src: url("/assets/fonts/ax-pixel.woff2?v=20261205c") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -300,6 +300,7 @@ a.row:hover .name { color: var(--blue); transform: translateX(10px); }
 .line2 { padding: clamp(24px, 3vw, 40px); border-radius: 4px; display: grid; gap: 18px; align-content: start; min-height: 260px; }
 .line2:nth-child(1) { background: var(--link); color: var(--white); }
 .line2:nth-child(2) { background: var(--navy); color: var(--d-ink); }
+.line2.base { grid-column: 1 / -1; min-height: 0; background: var(--yellow); color: var(--navy); }  /* 운영 기반: 두 갈래 밑에 깔리는 층 */
 .line2 .label { opacity: .85; }
 .line2 h3 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem); line-height: 1.2; letter-spacing: -.03em; color: inherit; }
 .line2 p { color: inherit; opacity: .92; }
