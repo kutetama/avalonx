@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0F1A33">
 <title>Toaster | AvalonX</title>
-<meta name="description" content="AvalonX의 프라이빗 AI 플랫폼 Toaster. Studio·Forge·Judge로 도메인 모델을 만들고 검증하며, Index·Agent로 사내 자료와 시스템을 연결한 에이전트를 만듭니다.">
+<meta name="description" content="AvalonX의 프라이빗 AI 플랫폼 Toaster. Data Studio·Training Center·Evaluation Center로 도메인 모델을 만들고 검증하며, Knowledge·Agent로 사내 자료와 시스템을 연결한 에이전트를 만듭니다. AI Gateway·AI Monitoring으로 운영 중인 모델을 한 주소로 묶고 호출을 기록합니다.">
 <link rel="canonical" href="https://www.avalonx.kr/toaster">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AvalonX">
 <meta property="og:title" content="Toaster | AvalonX">
-<meta property="og:description" content="AvalonX의 프라이빗 AI 플랫폼 Toaster. Studio·Forge·Judge로 도메인 모델을 만들고 검증하며, Index·Agent로 사내 자료와 시스템을 연결한 에이전트를 만듭니다.">
+<meta property="og:description" content="AvalonX의 프라이빗 AI 플랫폼 Toaster. Data Studio·Training Center·Evaluation Center로 도메인 모델을 만들고 검증하며, Knowledge·Agent로 사내 자료와 시스템을 연결한 에이전트를 만듭니다. AI Gateway·AI Monitoring으로 운영 중인 모델을 한 주소로 묶고 호출을 기록합니다.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://www.avalonx.kr/toaster">
 <meta property="og:image" content="https://www.avalonx.kr/assets/og-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- @assets -->
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/ax-sans.woff2?v=20261104g" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/ax-heading-800.woff2?v=20261104g" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ax-sans.woff2?v=20261205c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ax-heading-800.woff2?v=20261205c" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261104g">
-<script src="/js/main.js?v=20261104g" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=20261205c">
+<script src="/js/main.js?v=20261205c" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8YSG744"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>
 <!-- /@assets -->
@@ -33,7 +33,7 @@
 <a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
   <a class="brand" href="/" aria-label="AvalonX 홈"><img src="/assets/brand/avalonx-wordmark-on-light.svg" width="224" height="32" alt="AvalonX"></a>
-  <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span class="dot" aria-hidden="true"></span></button>
+  <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" hidden>메뉴 <span class="dot" aria-hidden="true"></span></button>
   <nav id="site-menu" class="site-nav" aria-label="주 메뉴">
     <a href="/toaster" aria-current="page">Toaster</a>
     <a href="/security">보안·구축</a>
@@ -49,72 +49,97 @@
     <p class="giant" aria-hidden="true">Toaster<span class="blue">.</span></p>
     <div class="page-hero-body">
       <div>
-        <h1>고객 환경 안에서 <em>모델과 에이전트</em>를 만들고 검증합니다.</h1>
-        <p class="lede">Toaster는 AvalonX의 프라이빗 AI 플랫폼입니다. 두 라인, 다섯 제품으로 이루어져 있고, 필요한 제품부터 따로 도입할 수 있습니다.</p>
+        <h1>고객 서버 안에서 <em>모델과 에이전트</em>를 만들고 검증합니다.</h1>
+        <p class="lede">Toaster는 AvalonX가 만드는 프라이빗 AI 플랫폼입니다. 학습 데이터를 만드는 일부터 운영 중인 모델을 지켜보는 일까지, 제품 일곱 개가 한 단계씩 맡습니다.</p>
       </div>
       <picture class="hero-side fade-r"><source type="image/webp" srcset="/assets/img/layers-560.webp 560w, /assets/img/layers-900.webp 900w" sizes="(max-width: 760px) 70vw, 340px"><img src="/assets/img/layers-900.jpg" width="900" height="855" alt="" fetchpriority="high"></picture>
     </div>
   </section>
 
   <section class="section paper" aria-labelledby="lines-title">
-    <div class="sec-title"><div><p class="label">01 · Lines</p><h2 class="display" id="lines-title" style="margin-top:20px">모델을 만드는 라인과<br>그 모델로 일하는 라인.</h2></div></div>
+    <div class="sec-title"><h2 class="display" id="lines-title">모델과 에이전트를 만들고,<br>운영 기반 위에서 씁니다</h2></div>
     <div class="lines2">
-      <article class="line2"><p class="label">Model line</p><h3>자체 도메인 모델을 만듭니다</h3><p class="chips"><a href="#studio">Studio</a><span class="arr" aria-hidden="true">→</span><a href="#forge">Forge</a><span class="arr" aria-hidden="true">→</span><a href="#judge">Judge</a></p><p>문서에서 학습 데이터를 만들고, 학습·양자화·서빙하고, 품질과 보안을 검증합니다.</p></article>
-      <article class="line2"><p class="label">Agent line</p><h3>그 모델로 에이전트를 만듭니다</h3><p class="chips"><a href="#index">Index</a><span class="arr" aria-hidden="true">→</span><a href="#agent">Agent</a></p><p>사내 자료를 검색 자산으로 만들고, 현업이 UI에서 에이전트를 만들어 권한 안에서 실행합니다.</p></article>
+      <article class="line2"><p class="label">모델 만들기</p><h3>자체 도메인 모델을 만듭니다</h3><p class="chips"><a href="#data-studio">Data Studio</a><span class="arr" aria-hidden="true">→</span><a href="#training-center">Training Center</a><span class="arr" aria-hidden="true">→</span><a href="#evaluation-center">Evaluation Center</a></p><p>문서에서 학습 데이터를 만들고, 학습·양자화·서빙하고, 품질과 보안을 검증합니다.</p></article>
+      <article class="line2"><p class="label">에이전트 만들기</p><h3>그 모델로 에이전트를 만듭니다</h3><p class="chips"><a href="#knowledge">Knowledge</a><span class="arr" aria-hidden="true">→</span><a href="#agent">Agent</a></p><p>사내 자료를 검색 자산으로 만들고, 현업이 UI에서 에이전트를 만들어 권한 안에서 실행합니다.</p></article>
+      <article class="line2 base"><p class="label">운영 기반</p><h3>만든 모델을 한 주소로 열고, 운영&nbsp;중 호출을 기록합니다</h3><p class="chips"><a href="#ai-gateway">AI Gateway</a><a href="#ai-monitoring">AI Monitoring</a></p><p>사내 모델과 외부 모델 API를 OpenAI 호환 주소 하나로 묶어 사용량과 예산을 관리하고, 모델 호출을 원문 그대로 고객 서버에 기록해 오류와 지연, 비용을 봅니다.</p></article>
     </div>
   </section>
 
   <section class="section" id="products" aria-labelledby="products-title">
-    <div class="sec-title"><div><p class="label">02 · Products</p><h2 class="display" id="products-title" style="margin-top:20px">다섯 제품이 각자<br>한 단계를 맡습니다.</h2></div></div>
+    <div class="sec-title"><h2 class="display" id="products-title">제품별로 보기</h2></div>
     <div class="product-list">
-      <article class="product" id="studio" aria-labelledby="studio-name">
+      <article class="product" id="data-studio" aria-labelledby="data-studio-name">
         <span class="num">01</span>
-        <div><h3 id="studio-name">Studio</h3><span class="tag label">Model line</span></div>
+        <div><h3 id="data-studio-name"><span class="family">Toaster</span> Data Studio</h3><span class="tag label">모델 만들기</span></div>
         <div>
           <p class="lead">문서에서 검수된 학습 데이터를 만듭니다.</p>
-          <p class="body">PDF·HWP·오피스 문서와 이미지를 학습에 쓸 수 있는 데이터로 바꿉니다. 만든 결과는 원문과 나란히 검토하고, 사람이 승인한 것만 내보냅니다.</p>
-          <ul class="checks"><li>PDF·HWP·오피스·이미지 업로드, 한국어 OCR</li><li>문서 구간에서 SFT·DPO 질의응답 자동 생성</li><li>검수 대기열: 승인한 데이터만 학습 패키지로</li><li>개인정보 후보 탐지·마스킹, 레시피 버전 관리</li></ul>
-          <a class="arrow-link" href="/contact?product=studio">Studio 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p class="body">PDF와 HWP, 오피스 문서, 이미지를 학습에 쓸 수 있는 데이터로 바꿉니다. 만든 결과는 원문과 나란히 검토하고, 사람이 승인한 것만 내보냅니다.</p>
+          <ul class="checks"><li>PDF, HWP, 오피스 문서, 이미지 업로드와 한국어 OCR</li><li>문서 구간에서 SFT·DPO 질의응답 자동 생성</li><li>검수 대기열: 승인한 데이터만 학습 패키지로</li><li>개인정보 후보 탐지·마스킹, 레시피 버전 관리</li></ul>
+          <a class="arrow-link" href="/contact?product=data-studio">Data Studio 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
+        <span class="anchor-alias" id="studio" aria-hidden="true"></span>
       </article>
-      <article class="product" id="forge" aria-labelledby="forge-name">
+      <article class="product" id="training-center" aria-labelledby="training-center-name">
         <span class="num">02</span>
-        <div><h3 id="forge-name">Forge</h3><span class="tag label">Model line</span></div>
+        <div><h3 id="training-center-name"><span class="family">Toaster</span> Training Center</h3><span class="tag label">모델 만들기</span></div>
         <div>
           <p class="lead">업무에 맞게 학습하고, 바로 서빙합니다.</p>
           <p class="body">학습 데이터와 기반 모델을 고르고, 실행 전에 입력 형식과 GPU 자원을 점검합니다. 학습한 모델은 병합·양자화해 바로 띄워 봅니다.</p>
-          <ul class="checks"><li>SFT·DPO·LoRA·QLoRA 학습, 실시간 손실 차트</li><li>어댑터 병합, FP8·GGUF 양자화</li><li>vLLM·Ollama 서빙, 채팅으로 바로 확인</li><li>GPU 노드·실행 이력 관리</li></ul>
-          <a class="arrow-link" href="/contact?product=forge">Forge 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <ul class="checks"><li>SFT·DPO 학습, LoRA·QLoRA 미세조정, 실시간 손실 차트</li><li>어댑터 병합, FP8·GGUF 양자화</li><li>vLLM·Ollama 서빙, 채팅으로 바로 확인</li><li>GPU 노드·실행 이력 관리</li></ul>
+          <a class="arrow-link" href="/contact?product=training-center">Training Center 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
+        <span class="anchor-alias" id="forge" aria-hidden="true"></span>
       </article>
-      <article class="product" id="judge" aria-labelledby="judge-name">
+      <article class="product" id="evaluation-center" aria-labelledby="evaluation-center-name">
         <span class="num">03</span>
-        <div><h3 id="judge-name">Judge</h3><span class="tag label">Model line</span></div>
+        <div><h3 id="evaluation-center-name"><span class="family">Toaster</span> Evaluation Center</h3><span class="tag label">모델 만들기</span></div>
         <div>
           <p class="lead">답변의 품질과 보안을 같은 기준으로 측정합니다.</p>
           <p class="body">모델이나 프롬프트가 바뀌어도 같은 질문과 기준으로 비교합니다. RAG는 검색 근거와 생성 답변을 나눠 보고, 배포 전에는 보안 공격을 측정합니다.</p>
           <ul class="checks"><li>여러 평가 모델(LLM 심사)로 사실 일치·완전성·기준 부합 채점</li><li>범용 역량 퇴화(망각)·한국어 자연성 측정</li><li>프롬프트 인젝션·탈옥·개인정보 유출 점검</li><li>버전별 추이와 회귀, 사람 검토와 부분 재실행</li></ul>
-          <a class="arrow-link" href="/contact?product=judge">Judge 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="arrow-link" href="/contact?product=evaluation-center">Evaluation Center 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
+        <span class="anchor-alias" id="judge" aria-hidden="true"></span>
       </article>
-      <article class="product" id="index" aria-labelledby="index-name">
+      <article class="product" id="knowledge" aria-labelledby="knowledge-name">
         <span class="num">04</span>
-        <div><h3 id="index-name">Index</h3><span class="tag label">Agent line</span></div>
+        <div><h3 id="knowledge-name"><span class="family">Toaster</span> Knowledge</h3><span class="tag label">에이전트 만들기</span></div>
         <div>
           <p class="lead">흩어진 사내 자료를 검색 자산으로 만듭니다.</p>
-          <p class="body">문서·이미지·음성·영상을 형식별 파서로 읽고, 나누고, 핵심 정보를 뽑아 검색할 수 있게 적재합니다.</p>
-          <ul class="checks"><li>PPT·DOC·XLS·HWP·PDF·이미지·음성·영상 전용 파서</li><li>청킹 → Entity·Fact 추출 → 임베딩</li><li>질문 유형에 맞춰 검색 방식 전환</li><li>폴더 연동 자동 적재, 문서 버전 교체</li></ul>
-          <a class="arrow-link" href="/contact?product=index">Index 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p class="body">문서와 이미지, 음성, 영상을 형식별 파서로 읽고 나눈 뒤 핵심 정보를 뽑아 검색할 수 있게 적재합니다.</p>
+          <ul class="checks"><li>형식별 전용 파서: PPT, DOC, XLS, HWP, PDF, 이미지, 음성, 영상</li><li>청킹 → Entity·Fact 추출 → 임베딩</li><li>질문 유형에 맞춰 검색 방식 전환</li><li>폴더 연동 자동 적재, 문서 버전 교체</li></ul>
+          <a class="arrow-link" href="/contact?product=knowledge">Knowledge 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
+        <span class="anchor-alias" id="index" aria-hidden="true"></span>
       </article>
       <article class="product" id="agent" aria-labelledby="agent-name">
         <span class="num">05</span>
-        <div><h3 id="agent-name">Agent</h3><span class="tag label">Agent line</span></div>
+        <div><h3 id="agent-name"><span class="family">Toaster</span> Agent</h3><span class="tag label">에이전트 만들기</span></div>
         <div>
           <p class="lead">현업이 UI에서 에이전트를 만들고, 조직 권한 안에서 실행합니다.</p>
-          <p class="body">Index로 만든 검색 자산과 사내 API·DB를 도구로 연결해 업무별 에이전트를 만듭니다. 조직도·권한 시스템을 연동하면 실행도 그 권한 안에서만 이뤄집니다.</p>
+          <p class="body">Knowledge로 만든 검색 자산과 사내 API·DB를 도구로 연결해 업무별 에이전트를 만듭니다. 조직도·권한 시스템을 연동하면 실행도 그 권한 안에서만 이뤄집니다.</p>
           <ul class="checks"><li>입력 보안 체크 → 의도 분류 → 실행 → 출력의 흐름</li><li>API·DB·MCP를 도구로 등록해 호출</li><li>조직도·권한 시스템 연동: 열람 권한이 없는 자료는 검색에서 제외</li></ul>
           <a class="arrow-link" href="/contact?product=agent">Agent 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+      <article class="product" id="ai-gateway" aria-labelledby="ai-gateway-name">
+        <span class="num">06</span>
+        <div><h3 id="ai-gateway-name"><span class="family">Toaster</span> AI Gateway</h3><span class="tag label">운영 기반</span></div>
+        <div>
+          <p class="lead">흩어진 사내·외부 모델을 주소 하나로 묶습니다.</p>
+          <p class="body">사내에 띄운 모델과 외부 모델 API를 OpenAI 호환 주소 하나로 부릅니다. 계정과 API&nbsp;키, 권한을 한국어 관리 화면에서 다루고, 누가 어떤 모델을 얼마나 쓰는지 사용량과 예산으로 관리합니다.</p>
+          <ul class="checks"><li>사내 모델과 외부 모델 API를 OpenAI 호환 주소 하나로</li><li>계정·API 키·권한 관리, 모델 등록</li><li>사용량과 예산 관리</li><li>한국어 관리 화면</li></ul>
+          <a class="arrow-link" href="/contact?product=ai-gateway">AI Gateway 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+      <article class="product" id="ai-monitoring" aria-labelledby="ai-monitoring-name">
+        <span class="num">07</span>
+        <div><h3 id="ai-monitoring-name"><span class="family">Toaster</span> AI Monitoring</h3><span class="tag label">운영 기반</span></div>
+        <div>
+          <p class="lead">운영 중인 모델 호출을 원문 그대로 기록합니다.</p>
+          <p class="body">프롬프트와 응답을 원문 그대로 받아 고객 서버 안에 저장하고, 호출 단위로 추적합니다. Evaluation Center로 검증해 배포한 모델을 운영하는 동안에는 AI Monitoring으로 오류와 지연, 비용을 봅니다.</p>
+          <ul class="checks"><li>프롬프트와 응답 원문 저장, 호출 단위 추적</li><li>오류와 지연, 토큰, 비용 조회</li><li>vLLM 서빙 지표 수집</li><li>벤치마크 결과 가져오기</li></ul>
+          <a class="arrow-link" href="/contact?product=ai-monitoring">AI Monitoring 도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </article>
     </div>
@@ -122,31 +147,32 @@
 
   <section class="section dark" aria-labelledby="connect-title">
     <div class="split">
-      <div><p class="label" style="color:var(--d-muted)">03 · Connected</p><h2 class="display" id="connect-title" style="margin-top:20px">이어서 쓰고,<br><span class="yellow">따로도</span> 씁니다.</h2></div>
+      <div><h2 class="display" id="connect-title">하나만 먼저 들여와도<br><span class="yellow">나중에 이어집니다</span></h2></div>
       <div class="prose">
-        <p>Studio가 만든 학습 패키지는 Forge로, Forge가 만든 모델은 Judge로 바로 넘어갑니다. 제품끼리 정해진 형식으로 주고받기 때문에 한 제품을 먼저 도입하고 나머지를 나중에 붙여도 됩니다.</p>
+        <p>Data Studio에서 만든 학습 패키지는 Training Center로, 거기서 만든 모델은 Evaluation Center로 바로 넘어갑니다. 제품끼리 정해진 형식으로 주고받기 때문입니다. 한 제품을 먼저 쓰다가 나머지를 나중에 붙여도 다시 맞출 일이 없습니다.</p>
+        <p>Training Center에서 띄운 모델은 AI Gateway에 등록해 다른 모델과 같은 주소로 부르고, 운영 중 호출과 vLLM 서빙 지표는 AI Monitoring에서 봅니다. 호출 원문은 고객 서버 안에만 저장됩니다.</p>
         <p>운영 중에 쌓인 질문·답변 로그는 비식별 처리하고, 고객이 승인한 범위만 검색 보강과 재학습 데이터로 씁니다.</p>
-        <p>두 라인 모두 온프레미스·폐쇄망(망분리 포함) 환경에 설치됩니다.</p>
-        <p><a class="arrow-link" href="/security">보안·구축 방식 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+        <p>Toaster는 온프레미스와 폐쇄망(망분리 포함)에 설치합니다.</p>
+        <p><a class="arrow-link" href="/security">보안·구축 방식 자세히 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="examples" aria-labelledby="examples-title">
-    <div class="sec-title"><div><p class="label">04 · Examples</p><h2 class="display" id="examples-title" style="margin-top:20px">이런 업무에서 씁니다.</h2></div><p class="aside small">대표적인 활용 예이며 고객 구축 실적이 아닙니다. 실제 범위는 기업 환경에 따라 달라집니다.</p></div>
+    <div class="sec-title"><h2 class="display" id="examples-title">이런 업무에서 씁니다</h2><p class="aside small">대표적인 활용 예이며 고객 구축 실적이 아닙니다. 실제 범위는 기업 환경에 따라 달라집니다.</p></div>
     <div>
-      <article class="example"><span class="num">01</span><div><h3>사내 지식을 학습 데이터로</h3><span class="uses label">Studio · Forge</span></div>
-        <div class="example-cols"><p><b>이런 상황에서</b>규정·매뉴얼·기술 문서는 많은데 모델 학습에 쓸 수 있는 형식으로 정리되어 있지 않습니다.</p><p><b>이렇게 씁니다</b>Studio에서 자료를 정제하고 질의응답 데이터를 만듭니다. 담당자가 원문과 대조해 승인한 결과로 Forge에서 학습합니다.</p><p><b>함께 확인할 것</b>원문과의 일치 여부, 데이터 분할, 학습 후 실제 답변을 함께 봅니다.</p></div></article>
-      <article class="example"><span class="num">02</span><div><h3>업무에 맞는 모델 고르기</h3><span class="uses label">Forge · Judge</span></div>
-        <div class="example-cols"><p><b>이런 상황에서</b>같은 업무에 여러 모델과 학습 설정을 써 봤는데, 어느 쪽이 맞는지 판단해야 합니다.</p><p><b>이렇게 씁니다</b>Forge에서 학습 조건과 결과를 기록하고, Judge에서 같은 질문과 기준으로 후보 답변을 평가합니다.</p><p><b>함께 확인할 것</b>평가 점수, 오류 사례, 사람의 검토 결과를 나란히 비교합니다.</p></div></article>
-      <article class="example"><span class="num">03</span><div><h3>RAG 답변이 틀리는 원인 찾기</h3><span class="uses label">Judge</span></div>
-        <div class="example-cols"><p><b>이런 상황에서</b>답변 품질이 떨어졌는데 검색이 문제인지 생성이 문제인지 알 수 없습니다.</p><p><b>이렇게 씁니다</b>Judge에서 검색 근거와 생성 답변을 나눠 평가하고, 실패한 사례를 검토합니다.</p><p><b>함께 확인할 것</b>검색 설정, 프롬프트, 모델, 평가 데이터 중 고칠 곳을 찾습니다.</p></div></article>
+      <article class="example"><span class="num">01</span><div><h3>사내 지식을 학습 데이터로</h3><span class="uses label">Data Studio · Training Center</span></div>
+        <div class="example-cols"><p><b>이런 상황에서</b>규정·매뉴얼·기술 문서는 많은데 모델 학습에 쓸 수 있는 형식으로 정리되어 있지 않습니다.</p><p><b>이렇게 씁니다</b>Data Studio에서 자료를 정제하고 질의응답 데이터를 만듭니다. 담당자가 원문과 대조해 승인한 결과로 Training Center에서 학습합니다.</p><p><b>함께 확인할 것</b>원문과의 일치 여부, 데이터 분할, 학습 후 실제 답변을 함께 봅니다.</p></div></article>
+      <article class="example"><span class="num">02</span><div><h3>업무에 맞는 모델 고르기</h3><span class="uses label">Training Center · Evaluation Center</span></div>
+        <div class="example-cols"><p><b>이런 상황에서</b>같은 업무에 여러 모델과 학습 설정을 써 봤는데, 어느 쪽이 맞는지 판단해야 합니다.</p><p><b>이렇게 씁니다</b>Training Center에서 학습 조건과 결과를 기록하고, Evaluation Center에서 같은 질문과 기준으로 후보 답변을 평가합니다.</p><p><b>함께 확인할 것</b>평가 점수, 오류 사례, 사람의 검토 결과를 나란히 비교합니다.</p></div></article>
+      <article class="example"><span class="num">03</span><div><h3>RAG 답변이 틀리는 원인 찾기</h3><span class="uses label">Evaluation Center</span></div>
+        <div class="example-cols"><p><b>이런 상황에서</b>답변 품질이 떨어졌는데 검색이 문제인지 생성이 문제인지 알 수 없습니다.</p><p><b>이렇게 씁니다</b>Evaluation Center에서 검색 근거와 생성 답변을 나눠 평가하고, 실패한 사례를 검토합니다.</p><p><b>함께 확인할 것</b>검색 설정, 프롬프트, 모델, 평가 데이터 중 고칠 곳을 찾습니다.</p></div></article>
     </div>
   </section>
 
   <section class="section contact-cta" aria-labelledby="cta-title">
-    <div class="head-row"><p class="label">Have a task in mind?</p><p class="aside small muted">어떤 업무에 어떤 제품이 맞는지<br>함께 정리합니다.</p></div>
-    <h2 class="display" id="cta-title">필요한 제품부터<br>시작할 수 있습니다.<br><a class="go" href="/contact">도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h2>
+    <div class="head-row"><p class="aside small muted">일곱 제품을 한꺼번에 들일 필요는 없습니다.<br>하려는 업무에 맞는 제품부터 함께 고릅니다.</p></div>
+    <h2 class="display" id="cta-title">어느 제품부터<br>쓸지 고민이라면<br><a class="go" href="/contact">도입 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h2>
   </section>
 </main>
 
@@ -156,11 +182,11 @@
     <img class="footer-mark" src="/assets/brand/avalonx-wordmark-on-dark.svg" width="681" height="98" alt="AvalonX">
     <div class="footer-cols">
       <div><h2>AvalonX</h2><ul><li><a href="/about">아발론엑스</a></li><li><a href="mailto:homepage@avalonx.kr">homepage@avalonx.kr</a></li><li><address>서울특별시 강남구 언주로 535 11층</address></li></ul></div>
-      <div><h2>Menu</h2><ul><li><a href="/toaster">Toaster</a></li><li><a href="/security">보안·구축</a></li><li><a href="/about">회사</a></li><li><a href="/contact">도입 문의</a></li></ul></div>
-      <div><h2>Toaster</h2><ul><li><a href="/toaster#studio">Studio</a></li><li><a href="/toaster#forge">Forge</a></li><li><a href="/toaster#judge">Judge</a></li><li><a href="/toaster#index">Index</a></li><li><a href="/toaster#agent">Agent</a></li></ul></div>
+      <div><h2>메뉴</h2><ul><li><a href="/toaster">Toaster</a></li><li><a href="/security">보안·구축</a></li><li><a href="/about">회사</a></li><li><a href="/contact">도입 문의</a></li></ul></div>
+      <div><h2>Toaster</h2><ul><li><a href="/toaster#data-studio">Data Studio</a></li><li><a href="/toaster#training-center">Training Center</a></li><li><a href="/toaster#evaluation-center">Evaluation Center</a></li><li><a href="/toaster#knowledge">Knowledge</a></li><li><a href="/toaster#agent">Agent</a></li><li><a href="/toaster#ai-gateway">AI Gateway</a></li><li><a href="/toaster#ai-monitoring">AI Monitoring</a></li></ul></div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© 2026 AvalonX · 아발론엑스. Own your AI.</span><a href="#main">맨 위로 ↑</a></div>
+  <div class="footer-bottom"><span>© 2026 AvalonX · 아발론엑스</span><a href="#main">맨 위로 ↑</a></div>
 </footer>
 <!-- /@footer -->
 </body>
