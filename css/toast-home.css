@@ -1,5 +1,5 @@
-/* 홈 전용. 기본값은 정지 구도(모바일·reduced-motion·스크립트 없음)이고,
- * 움직임은 전부 맨 아래 .rich(마우스 + 모션 허용, 창 폭은 상관없음) 안에만 있다. */
+/* 홈 전용. 기본값은 정지 구도(reduced-motion·스크립트 없음)이고,
+ * 움직임은 맨 아래 터치용 한 번 등장과 .rich(마우스 + 모션 허용, 창 폭은 상관없음) 안에만 있다. */
 
 /* ── 히어로: 한 줄 제목의 'AI' 위에 토스트가 서 있다. 왼쪽 위는 설명, 오른쪽 위는 토스트 ── */
 .hero { --g: var(--type-hero); background: var(--navy); min-height: clamp(580px, 100svh, 980px); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 104px var(--pad) clamp(32px, 6.5svh, 68px); }
@@ -120,9 +120,16 @@
   .cta-text { padding-bottom: 0; }
   br.wide { display: none; }
 }
-}
 
-/* ════════ 움직임 (마우스 + 모션 허용. 터치 기기와 모션 줄임에서는 전부 꺼진다) ════════
+/* 터치 화면(모션 허용): 토스트가 'AI' 위로 한 번 내려앉아 손을 흔든다. 스크립트 없이 돌고 제자리에서 끝난다 */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .hero-pose { transform-origin: 50% 100%; animation: drop-in .8s .7s backwards; }
+  .toast-hero .j-arm-r { transform-origin: 993px 688px; animation: hello .8s .7s backwards; }
+}
+@keyframes drop-in { from { transform: translateY(-190%); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 46% { transform: scale(1.12, .84); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 66% { transform: translateY(-9%) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 86% { transform: scale(1.03, .97); } to { transform: none; } }
+@keyframes hello { from, 46% { transform: rotate(-30deg); } 66% { transform: rotate(16deg); } 84% { transform: rotate(-14deg); } to { transform: none; } }
+
+/* ════════ 움직임 (마우스 + 모션 허용) ════════
  * 뛰기·걷기·손 흔들기는 js/toast.js가, 화면에 들어올 때의 연출은 아래 .wait → .in 이 맡는다.
  * 화면 밖으로 완전히 나가면 .wait로 돌아가, 다시 보면 또 움직인다. */
 .rich .answer { overflow: visible; } /* 튀어 오른 머리가 섹션 경계에서 잘리지 않게 */

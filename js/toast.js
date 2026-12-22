@@ -1,12 +1,13 @@
-// 토스트의 움직임. <html class="rich">일 때만 돈다(마우스 + 모션 허용, head에서 판정. 창 폭은 상관없다).
+// 토스트의 움직임. <html class="rich">(마우스 + 모션 허용, head에서 판정. 창 폭은 상관없다)이면 전부,
+// 터치 화면이면 섹션의 토스트가 한 번씩만 움직인다. 움직임 줄이기에서는 아무것도 돌지 않는다.
 // 스크롤을 가로채지 않고, 스크롤 위치를 읽어 transform만 바꾼다. 이 파일이 없어도 정지 화면으로 완결된다.
 (() => {
   const root = document.documentElement;
   const mq = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
   mq.addEventListener('change', () => location.reload()); // 모션 설정이 바뀌면 맞는 구도로 다시 그린다
   window.toastReady = true; // 이 표시가 없으면 head의 스크립트가 rich를 풀어 정지 화면으로 돌린다
-  if (!root.classList.contains('rich')) return;
   const $ = (s, el = document) => el.querySelector(s);
+  if (!root.classList.contains('rich')) { taps(); return; }
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const wide = matchMedia('(min-width:901px)'); // 그림과 목록이 나란한 구도
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -306,4 +307,47 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   update();
+
+  // ── 터치 화면 ──
+  // 토스트가 화면에 들어오면 서 있던 자세에서 한 번 움직이고 같은 자세로 끝난다. 숨기는 것이 없어 멈춰도 그림이 온전하다.
+  // 첫 화면과 페이지 머리의 등장은 CSS가 맡는다. 한 번에 하나만 움직이고, 겹치면 차례를 기다린다
+  function taps() {
+    if (!matchMedia('(pointer:coarse) and (prefers-reduced-motion:no-preference)').matches || !Element.prototype.animate) return;
+    const soft = 'cubic-bezier(.2,.6,.4,1)';
+    const drop = 'cubic-bezier(.6,0,.8,.4)';
+    const hop = [{ transform: 'none' }, { transform: 'scale(1.1,.86)', offset: 0.18, easing: soft }, { transform: 'translateY(-170px) scale(.97,1.04)', offset: 0.5, easing: drop }, { transform: 'scale(1.1,.87)', offset: 0.8 }, { transform: 'none' }];
+    const turn = (...deg) => deg.map(d => ({ transform: d ? `rotate(${d}deg)` : 'none' }));
+    // [그림, [움직일 부분, 자세들], …]
+    const TAPS = [
+      ['.stage', ['.scene[data-scene="0"] .j-toast', hop]],
+      ['.answer-pose:not(.page-pose)', ['.j-pop', [{ transform: 'none' }, { transform: 'translateY(60px) scale(1.05,.93)', offset: 0.2, easing: soft }, { transform: 'translateY(-240px) rotate(-6deg)', offset: 0.52, easing: drop }, { transform: 'translateY(26px) scale(1.05,.95)', offset: 0.82 }, { transform: 'none' }]]],
+      ['.products-pose', ['.j-toast', hop]],
+      ['.hug-pose', ['.j-toast', turn(0, -6, 6, -4, 0)]],
+      ['.own-pose:not(.hug-pose)', ['.j-arm-r', turn(0, -28, 14, -22, 0)]],
+      ['.sec-pose:not(.page-pose)', ['.j-shield', [{ transform: 'none' }, { transform: 'translate(-26px,20px) rotate(-6deg)', offset: 0.25, easing: soft }, { transform: 'translate(44px,-24px) rotate(7deg)', offset: 0.55 }, { transform: 'none' }]]],
+      ['.walker', ['.j-leg-l', turn(0, 22, -22, 22, 0)], ['.j-leg-r', turn(0, -22, 22, -22, 0)]],
+      ['.cta-pose:not(.page-pose)', ['.j-toast', hop]],
+    ];
+    const wants = new Map();
+    let busy = true;
+    const next = async () => {
+      if (busy || !wants.size) return;
+      const [el, parts] = wants.entries().next().value;
+      busy = true;
+      io.unobserve(el);
+      await Promise.all(parts.map(([sel, frames]) => $(sel, el).animate(frames, { duration: 750, easing: 'ease-in-out' }).finished)).catch(() => {});
+      busy = false;
+      left.delete(el);
+      wants.clear(); // 기다리는 사이 지나간 그림은 빼고, 지금 보이는 것만 다시 담는다
+      left.forEach((_, e) => { io.unobserve(e); io.observe(e); });
+    };
+    const left = new Map(TAPS.map(([sel, ...parts]) => [$(sel), parts]).filter(([el]) => el));
+    const io = new IntersectionObserver(list => {
+      list.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= 0.6 && left.has(e.target)) wants.set(e.target, left.get(e.target)); });
+      next();
+    }, { threshold: 0.6 });
+    // 첫 화면의 등장이 끝난 뒤부터 본다
+    const head = $('.hero-pose, .page-pose');
+    Promise.all((head ? head.getAnimations({ subtree: true }) : []).map(a => a.finished)).catch(() => {}).then(() => { busy = false; left.forEach((_, e) => io.observe(e)); });
+  }
 })();

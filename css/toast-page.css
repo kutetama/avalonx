@@ -50,7 +50,6 @@
 .module .name { font-family: var(--type-font); font-weight: var(--type-weight); font-size: var(--type-name); line-height: var(--type-name-lh); letter-spacing: var(--type-name-ls); color: var(--type-color); margin: 0; }
 .module .fam { display: block; font-size: 1rem; letter-spacing: -.01em; color: var(--muted); }
 .module .lead { margin-top: 12px; font-weight: 700; font-size: 1.1875rem; line-height: 1.55; max-width: 26rem; }
-.module .arrow-link { margin-top: 14px; }
 
 /* ── 제품: 적용 ── */
 .examples { display: grid; gap: clamp(36px, 4 * var(--u), 56px); scroll-margin-top: 0; }
@@ -160,3 +159,11 @@
 @keyframes appear { from { opacity: 0; } }
 @keyframes stroll { from { transform: translateX(900px); } 14% { transform: translate(760px, -60px) rotate(-4deg); } 28% { transform: translateX(580px) rotate(3deg); } 42% { transform: translate(420px, -60px) rotate(-4deg); } 56% { transform: translateX(260px) rotate(3deg); } 70% { transform: translate(120px, -60px) rotate(-4deg); } 85% { transform: scale(1.06, .93); } to { transform: none; } }
 @keyframes lookout { 0%, 12% { transform: none; } 20%, 45% { transform: translateX(-46px); } 55%, 80% { transform: translateX(26px); } 90%, to { transform: none; } }
+
+/* 터치 화면(모션 허용): 머리의 토스트가 페이지를 열 때 한 번 들어온다. 스크립트 없이 돌고 제자리에서 끝난다 */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .page-pose:not(.answer-pose) { transform-origin: 50% 100%; animation: rise-in .7s .3s backwards; }
+  .page-pose.answer-pose .j-pop { transform-origin: 606px 700px; animation: pop-in .7s .3s backwards; }
+}
+@keyframes rise-in { from { transform: translateY(105%); animation-timing-function: cubic-bezier(.1, .7, .3, 1); } 50% { transform: translateY(-9%); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 76% { transform: scale(1.06, .92); } to { transform: none; } }
+@keyframes pop-in { from { transform: translateY(700px); animation-timing-function: cubic-bezier(.1, .7, .3, 1); } 50% { transform: translateY(-150px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .8, .5); } 78% { transform: translateY(30px) scale(1.05, .94); } to { transform: none; } }

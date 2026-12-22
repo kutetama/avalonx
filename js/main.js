@@ -22,18 +22,6 @@
 
 (() => {
   const ADDRESS = 'homepage@avalonx.kr';
-  // 제품 페이지에서 ?product=evaluation-center 처럼 들어오면 메일 제목에 모듈 이름을 미리 넣는다(옛 값 studio·forge·judge·index도 받음)
-  const compose = document.querySelector('#compose-email');
-  if (compose) {
-    const products = {
-      'data-studio': 'TOASTER DATASET', 'training-center': 'TOASTER TRAINING', 'evaluation-center': 'TOASTER EVALUATION', knowledge: 'TOASTER KNOWLEDGE', agent: 'TOASTER AGENT',
-      'ai-gateway': 'TOASTER GATEWAY', 'ai-monitoring': 'TOASTER MONITORING',
-      studio: 'TOASTER DATASET', forge: 'TOASTER TRAINING', judge: 'TOASTER EVALUATION', index: 'TOASTER KNOWLEDGE',
-    };
-    const product = products[new URLSearchParams(location.search).get('product')];
-    const subject = product ? `[AvalonX] ${product} 도입 문의` : '[AvalonX] 도입 문의';
-    compose.href = `mailto:${ADDRESS}?subject=${encodeURIComponent(subject)}`;
-  }
   // 주소 복사: 클립보드가 안 되면 주소를 선택해 직접 복사하게 한다
   const copyButton = document.querySelector('#copy-email');
   const status = document.querySelector('.copy-status');
