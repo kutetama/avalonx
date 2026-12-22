@@ -1,8 +1,8 @@
 /* AvalonX 토스트 디자인 — 모든 페이지 공통: 토큰, 글자, 헤더, 푸터, 함께 쓰는 부품과 움직임
  * 홈 전용은 toast-home.css, 나머지 페이지는 toast-page.css.
  */
-@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261222q") format("woff2"); font-weight: 45 920; font-display: swap; }
-@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261222q") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261222r") format("woff2"); font-weight: 45 920; font-display: swap; }
+@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261222r") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -259,6 +259,7 @@ address { font-style: normal; }
 .rich .own-pose .j-toast { transform-origin: 606px 1160px; }
 .rich .own-pose.wait .j-toast { transform: translateY(-1900px); opacity: 0; }
 .rich .own-pose.in .j-toast { animation: land 1.1s .15s both; }
+@keyframes land { from { transform: translateY(-1900px) rotate(-30deg); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 42% { transform: scale(1.24, .7); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 62% { transform: translateY(-230px) rotate(6deg) scale(.96, 1.05); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 82% { transform: scale(1.1, .87); } to { transform: none; } }
 .rich .own-pose .j-shadow { transition: opacity .2s .6s; }
 .rich .own-pose.wait .j-shadow { opacity: 0; }
 

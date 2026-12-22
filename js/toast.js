@@ -214,8 +214,8 @@
   // ── 스크롤 위치에 따라 바뀌는 것들 ──
   const stage = $('.stage');
   const probs = $$('.prob');
-  // 목록을 지나가면 그 항목에 맞는 물건을 드는 두 곳: 제품, 활용 예
-  const holders = [['.products', '.toast-products'], ['.cases', '.toast-cases']].map(([sec, svg]) => ({ rows: $$(`${sec} .row`), svg: $(svg), hovering: false }));
+  // 일곱 모듈: 가리킨 모듈에 맞는 물건을 든다
+  const mods = { rows: $$('.products .row'), svg: $('.toast-products'), hovering: false };
   const track = $('.track');
   const walker = $('.walker');
   const steps = $$('.step');
@@ -224,40 +224,36 @@
   const legR = walker && $('.j-leg-r', walker);
   const bodyG = walker && $('.j-body', walker);
 
-  const nearest = (els, y) => {
-    let best = 0, min = Infinity;
-    els.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - y); if (d < min) { min = d; best = i; } });
-    return best;
-  };
   const dig = i => { if (stage.dataset.step !== String(i)) { stage.dataset.step = i; stage.classList.add('moved'); } };
-  const hold = (h, i) => {
-    if (!h.svg || h.rows[i].classList.contains('now')) return;
-    const first = !h.rows.some(r => r.classList.contains('now'));
-    h.rows.forEach((r, k) => r.classList.toggle('now', k === i));
-    $$('.prop', h.svg).forEach(p => p.classList.toggle('show', p.dataset.prop === h.rows[i].dataset.product));
-    if (!first) jump(h.svg, 130);
+  const hold = i => {
+    const { rows, svg } = mods;
+    if (rows[i].classList.contains('now')) return;
+    const first = !rows.some(r => r.classList.contains('now'));
+    rows.forEach((r, k) => r.classList.toggle('now', k === i));
+    $$('.prop', svg).forEach(p => p.classList.toggle('show', p.dataset.prop === rows[i].dataset.product));
+    if (!first) jump(svg, 130);
   };
-  holders.forEach(h => {
-    if (h.rows.length) hold(h, 0);
-    h.rows.forEach((r, i) => {
-      for (const ev of ['pointerenter', 'focus']) r.addEventListener(ev, () => { h.hovering = true; hold(h, i); });
-      for (const ev of ['pointerleave', 'blur']) r.addEventListener(ev, () => { h.hovering = false; });
+  if (mods.svg) {
+    hold(0);
+    mods.rows.forEach((r, i) => {
+      for (const ev of ['pointerenter', 'focus']) r.addEventListener(ev, () => { mods.hovering = true; hold(i); });
+      for (const ev of ['pointerleave', 'blur']) r.addEventListener(ev, () => { mods.hovering = false; });
     });
-  });
-  // 좁은 창: 그림과 목록이 위아래로 떨어지므로, 그림이 보일 때 한 바퀴를 차례로 보여 준다
-  const reel = (el, count, ms, show) => {
+  }
+  // 그림이 보이면 한 바퀴를 차례로 보여 준다. 기반 4층은 좁은 창에서만(넓은 창에서는 스크롤이 켠다)
+  const reel = (el, count, ms, show, skip) => {
     if (!el) return;
     let timer = 0;
     new IntersectionObserver(([e]) => {
-      if (wide.matches) return;
+      if (skip()) return;
       if (!e.isIntersecting) { clearInterval(timer); timer = 0; show(0); return; }
       if (e.intersectionRatio < 0.6 || timer) return;
       let i = 0;
       timer = setInterval(() => { i += 1; if (i >= count) clearInterval(timer); else show(i); }, ms);
     }, { threshold: [0, 0.6] }).observe(el);
   };
-  reel(stage, 4, 1100, dig);
-  holders.forEach(h => reel(h.svg, h.rows.length, 1000, i => hold(h, i)));
+  reel(stage, 4, 1100, dig, () => wide.matches);
+  reel(mods.svg, mods.rows.length, 1000, i => { if (!mods.hovering) hold(i); }, () => false);
 
   let stepNow = -1;
   let shown = 0; // 지금 걷고 있는 자리
@@ -299,7 +295,6 @@
         dig(i);
         probs.forEach((p, k) => p.classList.toggle('on', k === i));
       }
-      for (const h of holders) if (h.rows.length && !h.hovering) hold(h, nearest(h.rows, vh / 2));
     }
     if (track && walker) {
       const p = Math.min(1, Math.max(0, (vh * 0.86 - track.getBoundingClientRect().bottom) / (vh * 0.4)));

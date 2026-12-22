@@ -200,22 +200,10 @@ POSES["stage"] = f'<svg class="toast stage-svg" viewBox="{SBOX}" style="--vb:{SB
     f'<g class="scene" data-scene="{i}">{scene(i)}</g>' for i in range(4)) + "</svg>"
 # 4 한 플랫폼: 토스터에서 튀어나온다
 POSES["toaster"] = svg(TOASTER_BACK + '<clipPath id="c-pop"><rect x="-400" y="-900" width="2000" height="1980"/></clipPath><g clip-path="url(#c-pop)"><g class="j-pop"><g transform="translate(0 -330)">' + toast(arm_r(-14) + arm_l(-14), legs="", shadow=False) + "</g></g></g>" + TOASTER_FRONT, "-20 -200 1250 1370", "toast-toaster")
-# 5 제품: 행마다 드는 물건이 바뀐다
+# 5 제품: 모듈마다 드는 물건이 바뀐다
 PRODUCTS = [("agent", LAPTOP), ("evaluation", CLIPBOARD), ("monitoring", GAUGE), ("dataset", DATABOX), ("knowledge", BOOK), ("training", DUMBBELL), ("gateway", FUNNEL)]
 POSES["products"] = svg(toast(front="".join(held(p, n) for n, p in PRODUCTS) + HANDS), "46 150 1120 1040", "toast-products")
-# 6 활용 예: 보고 있는 예시에 맞는 물건을 든다
-CARD = (f'<g transform="rotate(-5 606 850)"><rect x="386" y="726" width="440" height="270" rx="30" fill="var(--p-yellow)" {O}/><rect x="386" y="776" width="440" height="50" fill="var(--p-deep)"/>'
-        f'<rect x="430" y="862" width="74" height="56" rx="10" fill="var(--p-light)" stroke="{OL}" stroke-width="7"/><path d="M430 956h150" stroke="{OL}" stroke-width="14" stroke-linecap="round"/></g>'
-        f'<g transform="translate(730 880) rotate(-28) scale(.62)">{magnifier()}</g>')
-RECEIPT = (f'<path d="M424 640H788V1016l-36-26-37 26-36-26-37 26-36-26-37 26-36-26-37 26-36-26-36 26Z" fill="url(#g-paper)" {O}/>'
-           '<path d="M464 700h130M464 762h180M464 886h160M464 942h190M712 762h40M712 886h40M700 942h52" stroke="var(--p-text)" stroke-width="15" stroke-linecap="round"/>'
-           '<rect x="446" y="794" width="320" height="58" rx="14" fill="var(--p-yellow)"/><path d="M464 823h170M700 823h52" stroke="var(--p-main)" stroke-width="17" stroke-linecap="round"/>')
-REPORT = (f'<g transform="translate(410 716) rotate(-12) scale(.94)">{paper()}</g><g transform="translate(536 676) rotate(5) scale(1.14)">{paper()}'
-          '<path d="M46 246v-26M82 246v-44M118 246v-34" stroke="var(--p-main)" stroke-width="20"/></g>'
-          f'<g transform="translate(742 874) rotate(-28) scale(.66)">{magnifier()}</g>')
-CASES = [("fds", CARD), ("research", REPORT), ("budget", RECEIPT), ("asset", DATABOX), ("model", DUMBBELL.replace(OL, "var(--p-ol-dark)")), ("quality", CLIPBOARD)]
-POSES["cases"] = svg(toast(front="".join(held(p, n) for n, p in CASES) + HANDS, shadow=False), "46 150 1120 1040", "toast-cases")
-# 7 소유: 네 가지 조건 위에 선다
+# 7 보안 페이지의 소유 조건, 회사 머리: 팔을 든다
 POSES["proud"] = svg(toast(arm_r(6), fist_l(), f=face("happy", "open")), "80 150 1140 1022")
 # 8 보안: 서버 앞을 방패로 막는다. 뾰족한 공(BAD)은 움직일 때만 보인다
 BAD = "".join(f'<g class="j-bad" style="--i:{i}"><g transform="translate(262 {y})"><path d="' + "M" + "L".join(f"{(78 if k % 2 else 44) * math.cos(k * math.pi / 8):.0f} {(78 if k % 2 else 44) * math.sin(k * math.pi / 8):.0f}" for k in range(16)) + f'Z" fill="var(--p-bad)" stroke="var(--p-light)" stroke-width="9" stroke-linejoin="round"/></g></g>' for i, y in enumerate((800, 900, 760)))
