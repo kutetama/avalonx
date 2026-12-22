@@ -10,12 +10,12 @@
   python3 tools/subset-fonts.py --check                  # 빠진 글자 검사 (배포 전)
 
 원본 서체 폴더에는 다음 파일이 있어야 한다(AvalonX 브랜드 시스템 fonts/):
-  PretendardVariable.woff2, WantedSans-Bold.woff2, WantedSans-ExtraBold.woff2, Galmuri11.woff2
+  PretendardVariable.woff2, WantedSans-ExtraBold.woff2
 
 HTML·JS의 문구를 바꾼 뒤에는 이 스크립트를 다시 돌린다. 안 돌리면 새 글자만
 시스템 서체(맑은 고딕 등)로 보인다. --check가 그 상태를 잡아낸다.
 
-라이선스: 세 서체 모두 SIL OFL 1.1. Pretendard는 예약 서체명(RFN)이 있어,
+라이선스: 모두 SIL OFL 1.1. Pretendard는 예약 서체명(RFN)이 있어,
 서브셋(수정본)의 내부 이름을 AX Sans 등으로 바꾼다. 원 저작권 표기는 유지한다.
 """
 import argparse
@@ -33,13 +33,8 @@ OUT = ROOT / "assets" / "fonts"
 # (원본 파일, 출력 파일, 새 서체명, 굵기 이름)
 FONTS = [
     ("PretendardVariable.woff2", "ax-sans.woff2", "AX Sans", "Regular"),
-    ("WantedSans-Bold.woff2", "ax-heading-700.woff2", "AX Heading", "Bold"),
     ("WantedSans-ExtraBold.woff2", "ax-heading-800.woff2", "AX Heading", "ExtraBold"),
 ]
-# 갈무리는 짧은 라벨 전용이라 고정 글자만 넣는다 (사이트 전체 글자를 넣지 않음)
-PIXEL = ("Galmuri11.woff2", "ax-pixel.woff2", "AX Pixel", "Regular")
-PIXEL_TEXT = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ ▶·:-!?"
-
 # 문구가 바뀌어도 항상 있어야 하는 글자: 기본 라틴, 문장부호, 화살표 등
 BASE_TEXT = (
     "".join(chr(c) for c in range(0x20, 0x7F))
@@ -124,7 +119,7 @@ def make(src_dir: Path, src: str, out: str, family: str, style: str, text: str) 
 def check() -> int:
     text = site_text()
     missing_all = 0
-    for _, out, family, _ in FONTS:
+    for _, out, _, _ in FONTS:
         cmap = TTFont(OUT / out).getBestCmap()
         missing = sorted({ch for ch in text if ord(ch) not in cmap and not ch.isspace()})
         if missing:
@@ -153,9 +148,6 @@ def main() -> int:
         size = make(args.src, src, out, family, style, text)
         total += size
         print(f"{out}: {size / 1024:.1f}KB")
-    size = make(args.src, *PIXEL, PIXEL_TEXT)
-    total += size
-    print(f"{PIXEL[1]}: {size / 1024:.1f}KB")
     print(f"글자 {len(text)}자, 합계 {total / 1024:.1f}KB")
     return 0
 

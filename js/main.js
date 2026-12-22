@@ -1,4 +1,4 @@
-// 메뉴·플로팅 버튼·문의 보조 기능.
+// 메뉴·문의 보조 기능.
 // 스크립트가 없어도 모든 내용과 링크는 그대로 보이고 쓸 수 있다(점진적 향상).
 (() => {
   const toggle = document.querySelector('.menu-toggle');
@@ -20,27 +20,15 @@
   small.addEventListener('change', () => setMenu(false));
 })();
 
-// 플로팅 문의 버튼: 첫 화면을 지나면 나타나고, 푸터가 보이면 숨는다
-(() => {
-  const quick = document.querySelector('.quick');
-  const footer = document.querySelector('.site-footer');
-  if (!quick || !footer) return;
-  let footerVisible = false;
-  new IntersectionObserver(([entry]) => { footerVisible = entry.isIntersecting; update(); }).observe(footer);
-  function update() { quick.classList.toggle('visible', scrollY > innerHeight * 0.6 && !footerVisible); }
-  addEventListener('scroll', update, { passive: true });
-  update();
-})();
-
 (() => {
   const ADDRESS = 'homepage@avalonx.kr';
-  // 제품 페이지에서 ?product=evaluation-center 처럼 들어오면 메일 제목에 제품명을 미리 넣는다(옛 값 studio·forge·judge·index도 받음)
+  // 제품 페이지에서 ?product=evaluation-center 처럼 들어오면 메일 제목에 모듈 이름을 미리 넣는다(옛 값 studio·forge·judge·index도 받음)
   const compose = document.querySelector('#compose-email');
   if (compose) {
     const products = {
-      'data-studio': 'Toaster Data Studio', 'training-center': 'Toaster Training Center', 'evaluation-center': 'Toaster Evaluation Center', knowledge: 'Toaster Knowledge', agent: 'Toaster Agent',
-      'ai-gateway': 'Toaster AI Gateway', 'ai-monitoring': 'Toaster AI Monitoring',
-      studio: 'Toaster Data Studio', forge: 'Toaster Training Center', judge: 'Toaster Evaluation Center', index: 'Toaster Knowledge',
+      'data-studio': 'TOASTER DATASET', 'training-center': 'TOASTER TRAINING', 'evaluation-center': 'TOASTER EVALUATION', knowledge: 'TOASTER KNOWLEDGE', agent: 'TOASTER AGENT',
+      'ai-gateway': 'TOASTER GATEWAY', 'ai-monitoring': 'TOASTER MONITORING',
+      studio: 'TOASTER DATASET', forge: 'TOASTER TRAINING', judge: 'TOASTER EVALUATION', index: 'TOASTER KNOWLEDGE',
     };
     const product = products[new URLSearchParams(location.search).get('product')];
     const subject = product ? `[AvalonX] ${product} 도입 문의` : '[AvalonX] 도입 문의';

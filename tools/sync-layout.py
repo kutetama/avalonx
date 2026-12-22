@@ -18,21 +18,30 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261205c"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신, site.css의 서체 URL에도 반영됨)
+VERSION = "20261222q"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신. toast.css의 서체 URL에도 반영된다)
 
-ASSETS = f"""<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/ax-sans.woff2?v={CSS_VERSION}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/ax-heading-800.woff2?v={CSS_VERSION}" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v={CSS_VERSION}">
-<script src="/js/main.js?v={CSS_VERSION}" defer></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8YSG744"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>"""
+GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8YSG744"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>"""
+
+
+def assets(page: str) -> str:
+    css = "toast-home.css" if page == "home" else "toast-page.css"
+    # rich: 마우스 + 모션 허용일 때만 움직인다. toast.js가 4초 안에 안 뜨면 정지 화면으로 돌린다
+    return f"""<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ax-sans.woff2?v={VERSION}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ax-heading-800.woff2?v={VERSION}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/toast/body.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="/css/toast.css?v={VERSION}">
+<link rel="stylesheet" href="/css/{css}?v={VERSION}">
+<script>if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){{document.documentElement.classList.add('rich');setTimeout(function(){{if(!window.toastReady)document.documentElement.classList.remove('rich')}},4000)}}</script>
+<script src="/js/main.js?v={VERSION}" defer></script>
+<script src="/js/toast.js?v={VERSION}" defer></script>
+""" + GTAG
+
 
 NAV = [("toaster", "/toaster", "Toaster"), ("security", "/security", "보안·구축"), ("about", "/about", "회사")]
-PRODUCTS = [("data-studio", "Data Studio"), ("training-center", "Training Center"), ("evaluation-center", "Evaluation Center"), ("knowledge", "Knowledge"), ("agent", "Agent"), ("ai-gateway", "AI Gateway"), ("ai-monitoring", "AI Monitoring")]
+# (앵커, 이름). 앵커는 밖에서 걸린 링크가 있어 옛 이름 그대로 둔다
+PRODUCTS = [("agent", "TOASTER AGENT"), ("evaluation-center", "TOASTER EVALUATION"), ("ai-monitoring", "TOASTER MONITORING"), ("data-studio", "TOASTER DATASET"), ("knowledge", "TOASTER KNOWLEDGE"), ("training-center", "TOASTER TRAINING"), ("ai-gateway", "TOASTER GATEWAY")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>'
 NE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
@@ -44,21 +53,19 @@ def header(page: str) -> str:
         f'    <a href="{href}"{cur if key == page else ""}>{label}</a>' for key, href, label in NAV
     )
     contact_cur = cur if page == "contact" else ""
-    # 문의 페이지에서는 플로팅 문의 버튼을 두지 않는다
-    quick = "" if page == "contact" else '\n<a class="quick" href="/contact">도입 문의</a>'
     return f"""<a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
-  <a class="brand" href="/" aria-label="AvalonX 홈"><img src="/assets/brand/avalonx-wordmark-on-light.svg" width="224" height="32" alt="AvalonX"></a>
+  <a class="brand" href="/" aria-label="AvalonX 홈"><img src="/assets/brand/avalonx-wordmark-on-dark.svg" width="224" height="32" alt="AvalonX"></a>
   <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" hidden>메뉴 <span class="dot" aria-hidden="true"></span></button>
   <nav id="site-menu" class="site-nav" aria-label="주 메뉴">
 {links}
     <a href="/contact" class="nav-contact"{contact_cur}>도입 문의</a>
   </nav>
-</header>{quick}"""
+</header>"""
 
 
-def _footer() -> str:
-    prods = "".join(f'<li><a href="/toaster#{k}">{n}</a></li>' for k, n in PRODUCTS)
+def _footer(products) -> str:
+    prods = "".join(f'<li><a href="/toaster#{k}">{n}</a></li>' for k, n in products)
     return f"""<footer class="site-footer">
   <div class="footer-top">
     <img class="footer-mark" src="/assets/brand/avalonx-wordmark-on-dark.svg" width="681" height="98" alt="AvalonX">
@@ -72,7 +79,7 @@ def _footer() -> str:
 </footer>"""
 
 
-FOOTER = _footer()
+FOOTER = _footer(PRODUCTS)
 
 
 def region(html: str, name: str, body: str) -> str:
@@ -86,24 +93,24 @@ def render(path: Path) -> str:
     html = path.read_text(encoding="utf-8")
     m = re.search(r'<body[^>]*data-page="([^"]+)"', html)
     page = m.group(1) if m else ""
-    html = region(html, "assets", ASSETS)
+    html = region(html, "assets", assets(page))
     html = region(html, "header", header(page))
     html = region(html, "footer", FOOTER)
     return html
 
 
 def sync_css_fonts(check: bool) -> int:
-    """site.css의 서체 URL 버전(?v=)을 CSS_VERSION에 맞춘다. preload URL과 같아야 두 번 받지 않는다."""
-    css = ROOT / "css" / "site.css"
+    """toast.css의 서체 URL 버전(?v=)을 VERSION에 맞춘다. preload URL과 같아야 두 번 받지 않는다."""
+    css = ROOT / "css" / "toast.css"
     old = css.read_text(encoding="utf-8")
-    new = re.sub(r"(/assets/fonts/ax-[a-z0-9-]+\.woff2)(\?v=\w+)?", rf"\1?v={CSS_VERSION}", old)
+    new = re.sub(r"(/assets/fonts/ax-[a-z0-9-]+\.woff2)(\?v=\w+)?", rf"\1?v={VERSION}", old)
     if new == old:
         return 0
     if check:
-        print("[다름] css/site.css 서체 버전")
+        print("[다름] css/toast.css 서체 버전")
         return 1
-    css.write_text(new, encoding="utf-8")
-    print("갱신: css/site.css 서체 버전")
+    css.write_text(new, encoding="utf-8", newline="\n")
+    print("갱신: css/toast.css 서체 버전")
     return 0
 
 
@@ -117,7 +124,7 @@ def main() -> int:
                 print(f"[다름] {path.name}")
                 bad += 1
             else:
-                path.write_text(new, encoding="utf-8")
+                path.write_text(new, encoding="utf-8", newline="\n")
                 print(f"갱신: {path.name}")
     if check:
         print("OK: 공통 영역 일치" if not bad else "→ python3 tools/sync-layout.py 로 맞추세요.")

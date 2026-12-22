@@ -13,17 +13,18 @@
 <meta property="og:description" content="요청한 페이지를 찾을 수 없습니다.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://www.avalonx.kr/">
-<meta property="og:image" content="https://www.avalonx.kr/assets/og-v2.png">
+<meta property="og:image" content="https://www.avalonx.kr/assets/og-v4.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- @assets -->
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/ax-sans.woff2?v=20261205c" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/ax-heading-800.woff2?v=20261205c" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261205c">
-<script src="/js/main.js?v=20261205c" defer></script>
+<link rel="preload" href="/assets/fonts/ax-sans.woff2?v=20261222q" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ax-heading-800.woff2?v=20261222q" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/toast/body.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="/css/toast.css?v=20261222q">
+<link rel="stylesheet" href="/css/toast-page.css?v=20261222q">
+<script>if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){document.documentElement.classList.add('rich');setTimeout(function(){if(!window.toastReady)document.documentElement.classList.remove('rich')},4000)}</script>
+<script src="/js/main.js?v=20261222q" defer></script>
+<script src="/js/toast.js?v=20261222q" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8YSG744"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>
 <!-- /@assets -->
@@ -32,7 +33,7 @@
 <!-- @header -->
 <a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
-  <a class="brand" href="/" aria-label="AvalonX 홈"><img src="/assets/brand/avalonx-wordmark-on-light.svg" width="224" height="32" alt="AvalonX"></a>
+  <a class="brand" href="/" aria-label="AvalonX 홈"><img src="/assets/brand/avalonx-wordmark-on-dark.svg" width="224" height="32" alt="AvalonX"></a>
   <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" hidden>메뉴 <span class="dot" aria-hidden="true"></span></button>
   <nav id="site-menu" class="site-nav" aria-label="주 메뉴">
     <a href="/toaster">Toaster</a>
@@ -41,15 +42,21 @@
     <a href="/contact" class="nav-contact">도입 문의</a>
   </nav>
 </header>
-<a class="quick" href="/contact">도입 문의</a>
 <!-- /@header -->
 
+<!-- @toast:defs -->
+<svg class="toast-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><image id="t-body" href="/assets/img/toast/body.webp" x="179" y="189" width="852" height="808"/><image id="t-fist" href="/assets/img/toast/fist.webp" x="92" y="616" width="250" height="298"/><image id="t-arm" href="/assets/img/toast/arm.webp" x="912" y="471" width="298" height="298"/><image id="t-legl" href="/assets/img/toast/legl.webp" x="298" y="952" width="266" height="254"/><image id="t-legr" href="/assets/img/toast/legr.webp" x="672" y="895" width="333" height="306"/><linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--p-paper-1)"/><stop offset="1" stop-color="var(--p-paper-2)"/></linearGradient><linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--p-steel-1)"/><stop offset=".55" stop-color="var(--p-steel-2)"/><stop offset="1" stop-color="var(--p-steel-3)"/></linearGradient><linearGradient id="g-navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--p-navy-1)"/><stop offset=".55" stop-color="var(--p-navy-2)"/><stop offset="1" stop-color="var(--p-navy-3)"/></linearGradient><g id="t-eye"><rect x="-33" y="-61" width="66" height="122" rx="33" fill="#160B07"/><ellipse cx="-7" cy="-38" rx="8" ry="10" fill="#fff"/></g><path id="t-eye-happy" d="M-36 14Q0-44 36 14" fill="none" stroke="#160B07" stroke-width="20" stroke-linecap="round"/><path id="t-eye-squint" d="M-30-32 26 0-30 32" fill="none" stroke="#160B07" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><g id="t-mouth-open"><path d="M604 598Q672 622 742 598Q752 596 750 610C744 672 716 714 676 714C634 714 604 672 597 610Q595 595 604 598Z" fill="#2A0605" stroke="#160B07" stroke-width="9" stroke-linejoin="round"/><path d="M614 676C628 634 722 634 736 676C722 698 702 709 676 709C650 709 628 698 614 676Z" fill="#FF4A4A"/></g><path id="t-mouth-smile" d="M622 618Q674 676 726 618" fill="none" stroke="#160B07" stroke-width="17" stroke-linecap="round"/><ellipse id="t-mouth-oh" cx="674" cy="644" rx="27" ry="33" fill="#2A0605" stroke="#160B07" stroke-width="9"/><path id="t-mouth-hm" d="M632 646Q652 626 674 642T718 636" fill="none" stroke="#160B07" stroke-width="17" stroke-linecap="round"/></defs></svg>
+<!-- /@toast:defs -->
+
 <main id="main">
-<section class="nf">
-    <p class="giant" aria-hidden="true">404<span class="blue">.</span></p>
-    <h1 class="display" style="font-size:clamp(1.75rem,1.2rem + 2vw,3rem)">페이지를 찾을 수 없습니다.</h1>
-    <p class="lede">주소가 바뀌었거나 없어진 페이지입니다.</p>
-    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill solid" href="/">홈으로 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="pill" href="/contact">도입 문의</a></p>
+  <section class="page-head nf">
+    <div class="page-head-text">
+      <h1 class="display big">길을 잘못 들었습니다</h1>
+      <p class="lede">찾으시는 페이지가 없습니다. 주소가 바뀌었거나 없어진 페이지입니다.</p>
+      <div class="mail-actions"><a class="go" href="/">홈으로 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <p class="nf-links"><a class="arrow-link" href="/toaster">Toaster 보기</a><a class="arrow-link" href="/contact">도입 문의</a></p>
+    </div>
+    <div class="pose page-pose lost-pose enter"><!-- @toast:lost --><svg class="toast toast-lost" viewBox="46 150 1460 1020" style="--vb:1460" aria-hidden="true" focusable="false"><rect x="1272" y="330" width="46" height="836" rx="12" fill="var(--p-box)" stroke="var(--p-ol)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M1130 380H1410L1478 444L1410 508H1130Z" fill="var(--p-light)" stroke="var(--p-ol)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M1460 560H1180L1112 624L1180 688H1460Z" fill="var(--p-light)" stroke="var(--p-ol)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M1190 444h190M1364 414l34 30-34 30M1400 624h-190M1226 594l-34 30 34 30" fill="none" stroke="var(--p-main)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><g class="j-toast"><g transform="translate(-10 -40)"><g class="j-leg-l"><use href="#t-legl"/></g></g><g transform="translate(1210 -40) scale(-1 1)"><g class="j-leg-r"><use href="#t-legl"/></g></g><g><g class="j-body"><use href="#t-body"/><g transform="translate(26 -6)"><g class="j-eyes"><g transform="translate(530 565)"><g class="j-lid"><use href="#t-eye"/></g></g><g transform="translate(817 562)"><g class="j-lid"><use href="#t-eye"/></g></g></g><g class="j-mouth"><use href="#t-mouth-hm"/></g></g><g class="prop"><g transform="translate(0 50)"><path d="M322 716L464 676L606 716L748 676L890 716V990L748 950L606 990L464 950L322 990Z" fill="url(#g-paper)" stroke="var(--p-ol)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M464 676V950M606 716V990M748 676V950" stroke="var(--p-ol)" stroke-width="7" opacity=".45"/><path d="M372 900Q430 790 520 850T690 800" fill="none" stroke="var(--p-main)" stroke-width="15" stroke-linecap="round" stroke-dasharray="4 30"/><path d="M746 738l64 64M810 738l-64 64" stroke="var(--p-bad)" stroke-width="19" stroke-linecap="round"/></g></g><g transform="translate(72 112) rotate(-14 259 645)"><g class="j-fist-l"><use href="#t-fist"/></g></g><g transform="translate(1140 112) scale(-1 1) rotate(-14 259 645)"><g class="j-fist-r"><use href="#t-fist"/></g></g></g></g></g></svg><!-- /@toast:lost --></div>
   </section>
 </main>
 
@@ -60,7 +67,7 @@
     <div class="footer-cols">
       <div><h2>AvalonX</h2><ul><li><a href="/about">아발론엑스</a></li><li><a href="mailto:homepage@avalonx.kr">homepage@avalonx.kr</a></li><li><address>서울특별시 강남구 언주로 535 11층</address></li></ul></div>
       <div><h2>메뉴</h2><ul><li><a href="/toaster">Toaster</a></li><li><a href="/security">보안·구축</a></li><li><a href="/about">회사</a></li><li><a href="/contact">도입 문의</a></li></ul></div>
-      <div><h2>Toaster</h2><ul><li><a href="/toaster#data-studio">Data Studio</a></li><li><a href="/toaster#training-center">Training Center</a></li><li><a href="/toaster#evaluation-center">Evaluation Center</a></li><li><a href="/toaster#knowledge">Knowledge</a></li><li><a href="/toaster#agent">Agent</a></li><li><a href="/toaster#ai-gateway">AI Gateway</a></li><li><a href="/toaster#ai-monitoring">AI Monitoring</a></li></ul></div>
+      <div><h2>Toaster</h2><ul><li><a href="/toaster#agent">TOASTER AGENT</a></li><li><a href="/toaster#evaluation-center">TOASTER EVALUATION</a></li><li><a href="/toaster#ai-monitoring">TOASTER MONITORING</a></li><li><a href="/toaster#data-studio">TOASTER DATASET</a></li><li><a href="/toaster#knowledge">TOASTER KNOWLEDGE</a></li><li><a href="/toaster#training-center">TOASTER TRAINING</a></li><li><a href="/toaster#ai-gateway">TOASTER GATEWAY</a></li></ul></div>
     </div>
   </div>
   <div class="footer-bottom"><span>© 2026 AvalonX · 아발론엑스</span><a href="#main">맨 위로 ↑</a></div>
