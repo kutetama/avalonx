@@ -244,7 +244,7 @@
       for (const ev of ['pointerleave', 'blur']) r.addEventListener(ev, () => { mods.hovering = false; });
     });
   }
-  // 그림이 보이면 한 바퀴를 차례로 보여 준다. 기반 4층은 좁은 창에서만(넓은 창에서는 스크롤이 켠다)
+  // 그림이 보이면 한 바퀴를 차례로 보여 준다. 네 가지 기반은 좁은 창에서만(넓은 창에서는 스크롤이 켠다)
   const reel = (el, count, ms, show, skip) => {
     if (!el) return;
     let timer = 0;
@@ -292,7 +292,7 @@
     const vh = innerHeight;
     if (wide.matches) {
       if (stage && probs.length) {
-        // 그림이 다 보이면 시작해, 그림이 위로 나가기 전에 네 층을 차례로 켠다
+        // 그림이 다 보이면 시작해, 그림이 위로 나가기 전에 네 가지 기반을 차례로 켠다
         const r = stage.getBoundingClientRect();
         const every = Math.max(60, Math.min(160, (vh - r.height) * 0.3));
         const i = Math.max(0, Math.min(probs.length - 1, Math.floor((vh - r.bottom) / every)));

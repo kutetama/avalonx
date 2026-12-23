@@ -20,7 +20,7 @@
 .dark .row:hover .name { color: inherit; }
 .others { margin-top: 20px; color: var(--d-body); }
 
-/* ── 제품: 층 ── */
+/* ── 제품: 네 가지 기반 ── */
 .plan { background: var(--bg-2); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5 * var(--u), 88px); align-items: center; }
 .plan .lede { margin-top: 24px; }
 .floors { display: grid; gap: 6px; }

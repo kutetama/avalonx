@@ -17,11 +17,11 @@
 .hero-index a { font-weight: 700; font-size: 1rem; line-height: 1.75; text-underline-offset: 5px; }
 .hero-index a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* ── 선언: 글만 둔다. 첫 화면과 기반 4층의 토스트 사이에서 눈이 쉬는 자리 ── */
+/* ── 선언: 글만 둔다. 첫 화면과 네 가지 기반의 토스트 사이에서 눈이 쉬는 자리 ── */
 .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(32px, 5 * var(--u), 96px); align-items: end; }
 .intro .lede { border-top: 4px solid var(--ink); padding-top: 24px; }
 
-/* ── 왜 지금: 바닥 위에는 토스트, 아래에는 기반 4층 ── */
+/* ── 왜 지금: 바닥 위에는 토스트, 아래에는 네 가지 기반 ── */
 .problem { background: var(--bg-2); }
 .problem-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(40px, 6 * var(--u), 112px); align-items: end; }
 .problem-head { display: grid; gap: 20px; }
@@ -175,7 +175,7 @@
 .rich .hug-pose.in .j-toast { animation: gulp 1.5s .1s both; }
 @keyframes gulp { 12% { transform: scale(.95, 1.07); } 30% { transform: translateY(-90px) scale(.96, 1.05); } 38% { transform: scale(1.16, .8); } 50% { transform: scale(.96, 1.05); } 60%, 66% { transform: rotate(-6deg); } 78% { transform: rotate(6deg); } 90% { transform: rotate(-3deg); } }
 
-/* 왜 지금: 바닥 아래 층이 하나씩 드러나고, 그때마다 토스트가 튀어 오른다 */
+/* 왜 지금: 바닥 아래 기반이 하나씩 드러나고, 그때마다 토스트가 튀어 오른다 */
 .rich .stage .j-toast { transform-origin: 606px 1160px; }
 .rich .stage.moved .scene .j-toast { animation: swap .62s both; }
 @keyframes swap { from { transform: scale(1.14, .8); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 42% { transform: translateY(-210px) rotate(-5deg) scale(.95, 1.07); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 72% { transform: scale(1.12, .84); } 88% { transform: scale(.98, 1.03); } to { transform: none; } }
@@ -213,7 +213,7 @@
 
 /* 두 단 구도에서만: 그림은 붙어 있고 글이 지나간다 */
 @media (min-width: 901px) {
-  /* 기반 4층: 네 항목이 왼쪽 그림 열과 같은 높이에 고르게 선다. 간격을 화면 높이(svh)에 묶지 않는다 */
+  /* 네 가지 기반: 네 항목이 왼쪽 그림 열과 같은 높이에 고르게 선다. 간격을 화면 높이(svh)에 묶지 않는다 */
   .rich .problem-body { align-items: stretch; }
   .rich .probs { align-content: space-between; }
   .rich .prob { max-width: min(32rem, 100% - 28px); transition: opacity .3s, transform .45s var(--ease); }

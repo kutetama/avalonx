@@ -171,7 +171,7 @@ POSES["hero"] = svg(RAYS + CRUMBS + toast(arm_r(), fist_l(), WALK, -11.3, shadow
 POSES["hug"] = svg(toast(front=f'<g class="prop">{server(386, 690)}</g>' + fist_l(112, 60, -26) + fist_r(112, 60, -26), f=face("happy", "smile")), "110 150 1000 1040")
 
 
-# 3 왜 지금: 바닥 위에는 에이전트(토스트), 아래에는 보이지 않는 기반 4층
+# 3 왜 지금: 바닥 위에는 에이전트(토스트), 아래에는 보이지 않는 네 가지 기반
 LAYERS = ["AI 운영 체계", "AI 데이터", "모델 학습·서빙", "인프라"]
 
 
