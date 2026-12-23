@@ -41,7 +41,7 @@ def assets(page: str) -> str:
 
 NAV = [("business", "/business", "사업 영역"), ("toaster", "/toaster", "Toaster"), ("security", "/security", "보안·구축"), ("about", "/about", "회사")]
 # (앵커, 이름). 앵커는 밖에서 걸린 링크가 있어 옛 이름 그대로 둔다
-PRODUCTS = [("agent", "TOASTER AGENT"), ("evaluation-center", "TOASTER EVALUATION"), ("ai-monitoring", "TOASTER MONITORING"), ("data-studio", "TOASTER DATASET"), ("knowledge", "TOASTER KNOWLEDGE"), ("training-center", "TOASTER TRAINING"), ("ai-gateway", "TOASTER GATEWAY")]
+PRODUCTS = [("agent", "TOASTER AGENT"), ("evaluation-center", "TOASTER EVALUATION"), ("ai-monitoring", "TOASTER MONITORING"), ("ai-gateway", "TOASTER GATEWAY"), ("data-studio", "TOASTER DATASET"), ("knowledge", "TOASTER KNOWLEDGE"), ("training-center", "TOASTER TRAINING")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>'
 NE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
