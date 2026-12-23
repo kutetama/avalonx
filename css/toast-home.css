@@ -1,0 +1,221 @@
+/* 홈 전용. 기본값은 정지 구도(reduced-motion·스크립트 없음)이고,
+ * 움직임은 맨 아래 터치용 한 번 등장과 .rich(마우스 + 모션 허용, 창 폭은 상관없음) 안에만 있다. */
+
+/* ── 히어로: 한 줄 제목의 'AI' 위에 토스트가 서 있다. 왼쪽 위는 설명, 오른쪽 위는 토스트 ── */
+.hero { --g: var(--type-hero); background: var(--navy); min-height: clamp(540px, 78svh, 780px); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 104px var(--pad) clamp(32px, 6.5svh, 68px); }
+.hero-desc { max-width: min(27rem, 48%); margin-bottom: clamp(20px, 4.5svh, 48px); font-size: 1.125rem; }
+.hero-desc strong { display: block; font-size: clamp(1.25rem, 1rem + .65 * var(--u), 1.625rem); line-height: 1.4; font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
+.hero-floor { position: relative; font-size: var(--g); width: max-content; margin-left: -.03em; }
+.hero-floor span { display: inline-block; }
+.hero .w3 { color: var(--yellow); }
+.hero-pose { position: absolute; bottom: var(--seat-b); left: var(--seat-x); z-index: 1; margin-left: calc(var(--t-hero) * -.655); }
+.toast-hero { --t: var(--t-hero); max-width: none; }
+.hero-foot { display: flex; gap: clamp(32px, 5 * var(--u), 80px); align-items: flex-start; margin-top: clamp(20px, 3.6svh, 40px); }
+.hero-note { font-size: 1.125rem; line-height: 1.55; }
+.hero-note strong { display: block; font-weight: 800; }
+.hero-index { margin-left: auto; display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 0 clamp(28px, 3 * var(--u), 48px); }
+.hero-index a { font-weight: 700; font-size: 1rem; line-height: 1.75; text-underline-offset: 5px; }
+.hero-index a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* ── 선언: 글만 둔다. 첫 화면과 네 가지 기반의 토스트 사이에서 눈이 쉬는 자리 ── */
+.intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(32px, 5 * var(--u), 96px); align-items: end; }
+.intro .lede { border-top: 4px solid var(--ink); padding-top: 24px; }
+
+/* ── 왜 지금: 바닥 위에는 토스트, 아래에는 네 가지 기반 ── */
+.problem { background: var(--bg-2); }
+.problem-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(40px, 6 * var(--u), 112px); align-items: end; }
+.problem-head { display: grid; gap: 20px; }
+.problem-head .lede { max-width: 34rem; }
+.stage { margin-top: clamp(28px, 3 * var(--u), 48px); }
+.stage-svg { --t: min(var(--t-map), 22.5svh); overflow: visible; }
+.scene { visibility: hidden; }
+.stage[data-step="0"] [data-scene="0"], .stage[data-step="1"] [data-scene="1"], .stage[data-step="2"] [data-scene="2"], .stage[data-step="3"] [data-scene="3"] { visibility: visible; }
+.probs { display: grid; gap: clamp(28px, 3 * var(--u), 44px); }
+.prob { max-width: 32rem; }
+.prob h3 { font-family: var(--type-sub); font-weight: 800; letter-spacing: -.025em; font-size: clamp(1.5rem, 1.1rem + 1.4 * var(--u), 2.375rem); line-height: 1.25; margin-bottom: 10px; }
+.prob p { color: var(--body); font-size: 1.125rem; }
+
+/* ── 한 플랫폼: 토스터가 네 단계의 선 위에 놓인다 ── */
+.answer { background: var(--yellow); display: grid; --gap: clamp(28px, 2.8 * var(--u), 44px); grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap) clamp(32px, 5 * var(--u), 96px); align-items: end; padding-block: clamp(56px, 6 * var(--u), 96px); overflow: hidden; }
+.answer .arrow-link { margin-top: 24px; font-size: 1.125rem; }
+.answer-pose { margin: 0 clamp(0px, 5 * var(--u), 80px) calc(var(--gap) * -1 - 1px) 0; }
+
+/* ── 일곱 모듈: 네 칸 두 줄. 비는 여덟 번째 칸에 토스트가 서서, 가리킨 모듈의 물건을 든다 ── */
+.products-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; }
+.products-head .small { max-width: none; }
+.mods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 3.4 * var(--u), 52px) clamp(24px, 2.6 * var(--u), 40px); margin-top: clamp(36px, 4 * var(--u), 64px); }
+.mods ul { display: contents; }
+.mods .row { position: relative; height: 100%; align-content: start; gap: 12px; padding: 16px 0 0; border: 0; border-top: 2px solid var(--ink); }
+.mods .name { font-size: clamp(1.375rem, 1rem + 1.15 * var(--u), 2.125rem); gap: 6px 8px; }
+.mods .fam { font-size: 1rem; margin: 0; }
+.mods .tag { order: -1; flex: 1 0 58%; text-align: right; }
+.mods .fam { order: -2; }
+.products-pose { align-self: end; justify-self: start; }
+.toast-products .prop:not([data-prop="agent"]) { display: none; }
+
+/* ── 활용 예: 제목, 업무 에이전트, 모델과 답변 품질이 세 기둥으로 선다. 토스트는 없다 ── */
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 28px clamp(32px, 4.4 * var(--u), 72px); }
+.cases > div { grid-row: 1 / 3; }
+.cases .row .name { font-size: clamp(1.375rem, 1.1rem + .7 * var(--u), 1.75rem); }
+.cases .more { grid-area: 2 / 1; align-self: end; }
+.others { margin-top: 20px; color: var(--d-body); }
+
+/* ── 소유: 네 가지 조건을 적은 판 위에서 토스트가 서버를 끌어안는다 ── */
+.own-head { display: grid; gap: 20px; }
+
+/* ── 보안: 토스트, 제목, 설명이 한 줄로 이어지는 낮은 띠 ── */
+.security { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 3 * var(--u), 48px); align-items: center; padding-block: clamp(64px, 6.4 * var(--u), 104px); }
+.sec-pose { order: -1; }
+.sec-text { font-size: 1.1875rem; max-width: 40rem; margin-top: 28px; }
+.sec-text .arrow-link { margin-top: 16px; }
+
+/* ── 단계: 바닥선을 따라 걷는다 ── */
+.track { position: relative; margin-top: clamp(24px, 3 * var(--u), 48px); border-bottom: 6px solid var(--ink); }
+.walker .toast { --t: var(--t-guide); }
+.walker { width: max-content; margin-bottom: -4px; }
+.carry { visibility: hidden; }
+.walker[data-step="0"] [data-carry="0"], .walker[data-step="1"] [data-carry="1"], .walker[data-step="2"] [data-carry="2"] { visibility: visible; }
+
+@media (min-width: 1200px) { /* 제목이 두 줄로 들어가는 폭부터 설명을 옆에 둔다 */
+  .security > :first-child { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(36px, 4.4 * var(--u), 72px); align-items: center; }
+  .sec-text { margin-top: 0; }
+}
+
+/* ── 문의: 푸터를 바닥 삼아 선다 ── */
+.contact-cta { background: var(--yellow); display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px clamp(32px, 5 * var(--u), 80px); align-items: end; padding-bottom: 0; }
+.cta-text { padding-bottom: var(--section-y); }
+.contact-cta .lede { color: var(--ink); margin-top: 24px; }
+.direct { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; font-weight: 700; font-size: 1.125rem; }
+.direct a { min-height: 32px; text-underline-offset: 5px; }
+.direct a:hover { text-decoration: underline; }
+.cta-pose { margin-bottom: -3px; }
+@media (min-width: 901px) {
+  /* 왼쪽은 제목과 그 아래 토스트, 오른쪽은 설명과 버튼 */
+  .cta-text { display: contents; }
+  .contact-cta { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 clamp(32px, 5 * var(--u), 80px); }
+  .contact-cta > .cta-text > * { grid-column: 2; justify-self: start; }
+  .contact-cta > .cta-text > .display { grid-area: 1 / 1 / 4 / 2; align-self: start; }
+  .contact-cta .lede { margin-top: .5em; }
+  .contact-cta .direct { grid-row: 3 / 5; align-self: start; padding-bottom: var(--section-y); }
+  .cta-pose { grid-area: 4 / 1; margin-top: clamp(28px, 3 * var(--u), 48px); margin-left: 4px; }
+}
+
+/* ── 좁은 화면: 따로 잡은 정지 구도 ── */
+@media (max-width: 1023px) { .hero-index { display: none; } }
+@media (max-width: 900px) {
+  .hero { --g: var(--type-hero-m); --t-hero: min(13.75 * var(--u), 97.5px); min-height: 0; padding: clamp(104px, 15 * var(--u), 132px) var(--pad) 48px; }
+  .hero-floor { order: -1; }
+  .hero-floor .w1 { display: block; }              /* 두 줄: 'Own' 오른쪽 빈자리에 토스트가 선다 */
+  .hero-pose { bottom: var(--seat-b-m); left: var(--seat-x-m); }
+  .hero-desc { max-width: 34rem; margin: 28px 0 0; font-size: 1.0625rem; }
+  .hero-foot { margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--ink); gap: 24px 40px; flex-wrap: wrap; }
+  .hero-note { font-size: 1.0625rem; }
+  .intro, .problem-body { grid-template-columns: minmax(0, 1fr); }
+  .contact-cta { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+  .cta-pose { margin-right: calc(4 * var(--u)); }
+  .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 36px 40px; }
+  .cases > .display, .cases .more { grid-area: auto / 1 / auto / -1; }
+  .cases > div { grid-row: auto; }
+  .stage-svg { --t: var(--t-map); }
+  .sec-text { font-size: 1.0625rem; margin-top: 20px; }
+}
+@media (max-width: 760px) {
+  .answer, .security, .contact-cta, .cases { grid-template-columns: minmax(0, 1fr); }
+  .answer { --gap: 24px; }
+  .answer-pose { margin-top: -84px; margin-right: 0; }   /* 링크 오른쪽 빈자리에서 단계 선을 딛는다 */
+  .answer-pose, .cta-pose { justify-self: end; }
+  .cta-pose { margin-top: -72px; margin-right: 0; }      /* 버튼과 메일 주소 오른쪽 */
+  .toast-products { --t: min(74px, (50vw - 30px) * .38); }
+  .security { gap: 20px; }
+  .sec-pose { justify-self: start; }                /* 제목 위에 선다 */
+  .mods { gap: 28px 20px; }
+  .mods .row { gap: 8px; }
+  .mods .name { font-size: 1.3125rem; }
+  .mods .tag { order: 0; flex-basis: 100%; text-align: left; font-size: .9375rem; }
+  .mods .fam { font-size: .875rem; flex-basis: 100%; }
+  .mods .desc { font-size: .9375rem; }
+  .cta-text { padding-bottom: 0; }
+  br.wide { display: none; }
+}
+
+/* 터치 화면(모션 허용): 토스트가 'AI' 위로 한 번 내려앉아 손을 흔든다. 스크립트 없이 돌고 제자리에서 끝난다 */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .hero-pose { transform-origin: 50% 100%; animation: drop-in .8s .7s backwards; }
+  .toast-hero .j-arm-r { transform-origin: 993px 688px; animation: hello .8s .7s backwards; }
+}
+@keyframes drop-in { from { transform: translateY(-330%); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 46% { transform: scale(1.12, .84); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 66% { transform: translateY(-9%) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 86% { transform: scale(1.03, .97); } to { transform: none; } }
+@keyframes hello { from, 46% { transform: rotate(-30deg); } 66% { transform: rotate(16deg); } 84% { transform: rotate(-14deg); } to { transform: none; } }
+
+/* ════════ 움직임 (마우스 + 모션 허용) ════════
+ * 뛰기·걷기·손 흔들기는 js/toast.js가, 화면에 들어올 때의 연출은 아래 .wait → .in 이 맡는다.
+ * 화면 밖으로 완전히 나가면 .wait로 돌아가, 다시 보면 또 움직인다. */
+.rich .answer { overflow: visible; } /* 튀어 오른 머리가 섹션 경계에서 잘리지 않게 */
+.crumb { transform-box: fill-box; transform-origin: center; }
+
+/* 히어로: 단어가 하나씩 떨어지고, 토스트가 밟고 온다 */
+.rich .hero:not(.on) :is(.giant span, .hero-pose, .hero-desc, .hero-foot) { visibility: hidden; }
+.rich .giant span { transform-origin: 50% var(--press); }
+.rich .toast-hero .j-toast { transform-origin: 620px 1200px; }
+.rich .toast-hero .j-arm-r { transform-origin: 993px 688px; }
+.rich .toast-hero .j-rays { transform-origin: 940px 340px; }
+.rich .toast-hero .j-eyes { transition: transform .12s ease-out; }
+.rich .toast-hero .j-lid { transition: transform .08s; }
+.rich .toast-hero.blink .j-lid { transform: scaleY(.08); }
+.rich .hero-pose { pointer-events: auto; cursor: pointer; }
+
+/* 소유: 하늘에서 떨어진 서버를 받아 끌어안는다 */
+.rich .hug-pose.wait .prop { transform: translateY(-900px) rotate(-24deg); opacity: 0; }
+.rich .hug-pose.in .prop { animation: catch .75s .1s both; }
+@keyframes catch { from { transform: translateY(-900px) rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 55% { transform: translateY(46px) rotate(3deg); } 75% { transform: translateY(-20px); } to { transform: none; } }
+.rich .hug-pose .j-fist-l, .rich .hug-pose .j-fist-r { transform-origin: 259px 645px; }
+.rich .hug-pose.wait .j-fist-l, .rich .hug-pose.wait .j-fist-r { transform: translate(-170px, -150px) rotate(58deg); }
+.rich .hug-pose.in .j-fist-l, .rich .hug-pose.in .j-fist-r { transition: transform .35s .42s var(--hop); }
+.rich .hug-pose.wait .j-toast { transform: none; opacity: 1; } /* 판 위에 미리 서서 기다린다 */
+.rich .hug-pose.in .j-toast { animation: gulp 1.5s .1s both; }
+@keyframes gulp { 12% { transform: scale(.95, 1.07); } 30% { transform: translateY(-90px) scale(.96, 1.05); } 38% { transform: scale(1.16, .8); } 50% { transform: scale(.96, 1.05); } 60%, 66% { transform: rotate(-6deg); } 78% { transform: rotate(6deg); } 90% { transform: rotate(-3deg); } }
+
+/* 왜 지금: 바닥 아래 기반이 하나씩 드러나고, 그때마다 토스트가 튀어 오른다 */
+.rich .stage .j-toast { transform-origin: 606px 1160px; }
+.rich .stage.moved .scene .j-toast { animation: swap .62s both; }
+@keyframes swap { from { transform: scale(1.14, .8); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 42% { transform: translateY(-210px) rotate(-5deg) scale(.95, 1.07); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 72% { transform: scale(1.12, .84); } 88% { transform: scale(.98, 1.03); } to { transform: none; } }
+.rich .stage .scene { animation: none; }
+.rich .stage[data-step="2"] .j-tool { animation: toss .7s calc(var(--i) * 80ms + .15s) var(--hop) both; }
+@keyframes toss { from { transform: translateY(560px) rotate(-260deg) scale(.3); opacity: 0; } }
+.rich .stage[data-step="1"] .j-doc { animation: fall .6s calc(var(--i) * 90ms + .1s) cubic-bezier(.3, .7, .4, 1.25) both; }
+@keyframes fall { from { transform: translateY(-1000px) rotate(80deg); opacity: 0; } 30% { opacity: 1; } }
+.rich .layer { transition: transform .55s .12s var(--hop), opacity .12s .12s; }
+.rich .layer rect, .rich .layer text { transition: fill .25s; }
+.rich .stage[data-step="0"] .layer:not([data-layer="0"]), .rich .stage[data-step="1"] .layer:is([data-layer="2"], [data-layer="3"]), .rich .stage[data-step="2"] .layer[data-layer="3"] { transform: translateY(-158px); opacity: 0; }
+.rich .stage[data-step="0"] [data-layer="0"] rect, .rich .stage[data-step="1"] [data-layer="1"] rect, .rich .stage[data-step="2"] [data-layer="2"] rect, .rich .stage[data-step="3"] [data-layer="3"] rect { fill: var(--yellow); }
+.rich .stage[data-step="0"] [data-layer="0"] text, .rich .stage[data-step="1"] [data-layer="1"] text, .rich .stage[data-step="2"] [data-layer="2"] text, .rich .stage[data-step="3"] [data-layer="3"] text { fill: var(--navy); }
+
+/* 일곱 모듈: 새 물건이 떨어지고 토스트가 뛰어 받는다 */
+.rich .toast-products .prop.show { display: block; animation: hold .5s both; }
+.rich .toast-products .prop:not(.show) { display: none; }
+@keyframes hold { from { transform: translateY(-460px) rotate(-50deg) scale(.5); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 55% { transform: translateY(40px) rotate(5deg); } 78% { transform: translateY(-14px); } to { transform: none; } }
+.rich .prop { transform-origin: 606px 850px; }
+.rich :is(.toast-products, .toast-mail) .j-toast, .rich .walker .j-toast { transform-origin: 606px 1160px; }
+
+.rich .mods .row::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 8px; border-radius: 4px; background: var(--yellow); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s var(--ease); }
+.rich .mods .row.now::before { transform: none; }
+
+/* 단계: 스크롤한 만큼 걷는다(JS가 --x, 다리 각도를 준다) */
+.rich .walker { transform: translateX(var(--x, 0)); will-change: transform; }
+.rich .walker .j-leg-l { transform-origin: 450px 1000px; }
+.rich .walker .j-leg-r { transform-origin: 780px 960px; }
+.rich .walker .j-body { transform-origin: 620px 1000px; }
+.rich .step .big { transition: color .3s, transform .45s var(--hop); transform-origin: 0 100%; }
+.rich .step:not(.passed) .big { color: var(--d-muted); transform: scale(.72); }
+.rich .walker .carry { transform-origin: 1180px 620px; }
+.rich .walker[data-step="1"] [data-carry="1"], .rich .walker[data-step="2"] [data-carry="2"], .rich .walker.back[data-step="0"] [data-carry="0"] { animation: carry .45s var(--hop) both; }
+@keyframes carry { from { transform: scale(.2) rotate(-160deg); } }
+
+/* 두 단 구도에서만: 그림은 붙어 있고 글이 지나간다 */
+@media (min-width: 901px) {
+  /* 네 가지 기반: 네 항목이 왼쪽 그림 열과 같은 높이에 고르게 선다. 간격을 화면 높이(svh)에 묶지 않는다 */
+  .rich .problem-body { align-items: stretch; }
+  .rich .probs { align-content: space-between; }
+  .rich .prob { max-width: min(32rem, 100% - 28px); transition: opacity .3s, transform .45s var(--ease); }
+  .rich .prob:not(.on) { opacity: .76; transform: translateX(28px); }
+}
