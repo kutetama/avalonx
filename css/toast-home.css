@@ -2,7 +2,7 @@
  * 움직임은 맨 아래 터치용 한 번 등장과 .rich(마우스 + 모션 허용, 창 폭은 상관없음) 안에만 있다. */
 
 /* ── 히어로: 한 줄 제목의 'AI' 위에 토스트가 서 있다. 왼쪽 위는 설명, 오른쪽 위는 토스트 ── */
-.hero { --g: var(--type-hero); background: var(--navy); min-height: clamp(580px, 100svh, 980px); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 104px var(--pad) clamp(32px, 6.5svh, 68px); }
+.hero { --g: var(--type-hero); background: var(--navy); min-height: clamp(540px, 78svh, 780px); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 104px var(--pad) clamp(32px, 6.5svh, 68px); }
 .hero-desc { max-width: min(27rem, 48%); margin-bottom: clamp(20px, 4.5svh, 48px); font-size: 1.125rem; }
 .hero-desc strong { display: block; font-size: clamp(1.25rem, 1rem + .65 * var(--u), 1.625rem); line-height: 1.4; font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
 .hero-floor { position: relative; font-size: var(--g); width: max-content; margin-left: -.03em; }
@@ -17,7 +17,7 @@
 .hero-index a { font-weight: 700; font-size: 1rem; line-height: 1.75; text-underline-offset: 5px; }
 .hero-index a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* ── 선언: 글만 둔다. 첫 화면과 기반 4층의 큰 토스트 사이에서 눈이 쉬는 자리 ── */
+/* ── 선언: 글만 둔다. 첫 화면과 기반 4층의 토스트 사이에서 눈이 쉬는 자리 ── */
 .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(32px, 5 * var(--u), 96px); align-items: end; }
 .intro .lede { border-top: 4px solid var(--ink); padding-top: 24px; }
 
@@ -27,7 +27,7 @@
 .problem-head { display: grid; gap: 20px; }
 .problem-head .lede { max-width: 34rem; }
 .stage { margin-top: clamp(28px, 3 * var(--u), 48px); }
-.stage-svg { --t: min(var(--t-section), 22.5svh); overflow: visible; }
+.stage-svg { --t: min(var(--t-map), 22.5svh); overflow: visible; }
 .scene { visibility: hidden; }
 .stage[data-step="0"] [data-scene="0"], .stage[data-step="1"] [data-scene="1"], .stage[data-step="2"] [data-scene="2"], .stage[data-step="3"] [data-scene="3"] { visibility: visible; }
 .probs { display: grid; gap: clamp(28px, 3 * var(--u), 44px); }
@@ -35,10 +35,10 @@
 .prob h3 { font-family: var(--type-sub); font-weight: 800; letter-spacing: -.025em; font-size: clamp(1.5rem, 1.1rem + 1.4 * var(--u), 2.375rem); line-height: 1.25; margin-bottom: 10px; }
 .prob p { color: var(--body); font-size: 1.125rem; }
 
-/* ── 한 플랫폼 ── */
-.answer { background: var(--yellow); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 3.4 * var(--u), 56px) clamp(32px, 5 * var(--u), 96px); align-items: center; padding-block: clamp(56px, 6 * var(--u), 96px); overflow: hidden; }
+/* ── 한 플랫폼: 토스터가 네 단계의 선 위에 놓인다 ── */
+.answer { background: var(--yellow); display: grid; --gap: clamp(28px, 2.8 * var(--u), 44px); grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap) clamp(32px, 5 * var(--u), 96px); align-items: end; padding-block: clamp(56px, 6 * var(--u), 96px); overflow: hidden; }
 .answer .arrow-link { margin-top: 24px; font-size: 1.125rem; }
-.answer-pose { justify-self: center; }
+.answer-pose { margin: 0 clamp(0px, 5 * var(--u), 80px) calc(var(--gap) * -1 - 1px) 0; }
 
 /* ── 일곱 모듈: 네 칸 두 줄. 비는 여덟 번째 칸에 토스트가 서서, 가리킨 모듈의 물건을 든다 ── */
 .products-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; }
@@ -50,7 +50,7 @@
 .mods .fam { font-size: 1rem; margin: 0; }
 .mods .tag { order: -1; flex: 1 0 58%; text-align: right; }
 .mods .fam { order: -2; }
-.products-pose { align-self: end; justify-self: center; }
+.products-pose { align-self: end; justify-self: start; }
 .toast-products .prop:not([data-prop="agent"]) { display: none; }
 
 /* ── 활용 예: 제목, 업무 에이전트, 모델과 답변 품질이 세 기둥으로 선다. 토스트는 없다 ── */
@@ -63,8 +63,8 @@
 /* ── 소유: 네 가지 조건을 적은 판 위에서 토스트가 서버를 끌어안는다 ── */
 .own-head { display: grid; gap: 20px; }
 
-/* ── 보안: 토스트가 왼쪽을 막아선다(노란 두 섹션과 좌우 반대) ── */
-.security { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(32px, 5 * var(--u), 96px); align-items: end; }
+/* ── 보안: 토스트, 제목, 설명이 한 줄로 이어지는 낮은 띠 ── */
+.security { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 3 * var(--u), 48px); align-items: center; padding-block: clamp(64px, 6.4 * var(--u), 104px); }
 .sec-pose { order: -1; }
 .sec-text { font-size: 1.1875rem; max-width: 40rem; margin-top: 28px; }
 .sec-text .arrow-link { margin-top: 16px; }
@@ -76,6 +76,11 @@
 .carry { visibility: hidden; }
 .walker[data-step="0"] [data-carry="0"], .walker[data-step="1"] [data-carry="1"], .walker[data-step="2"] [data-carry="2"] { visibility: visible; }
 
+@media (min-width: 1200px) { /* 제목이 두 줄로 들어가는 폭부터 설명을 옆에 둔다 */
+  .security > :first-child { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(36px, 4.4 * var(--u), 72px); align-items: center; }
+  .sec-text { margin-top: 0; }
+}
+
 /* ── 문의: 푸터를 바닥 삼아 선다 ── */
 .contact-cta { background: var(--yellow); display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px clamp(32px, 5 * var(--u), 80px); align-items: end; padding-bottom: 0; }
 .cta-text { padding-bottom: var(--section-y); }
@@ -83,12 +88,22 @@
 .direct { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; font-weight: 700; font-size: 1.125rem; }
 .direct a { min-height: 32px; text-underline-offset: 5px; }
 .direct a:hover { text-decoration: underline; }
-.cta-pose { justify-self: center; margin-bottom: -5px; }
+.cta-pose { margin-bottom: -3px; }
+@media (min-width: 901px) {
+  /* 왼쪽은 제목과 그 아래 토스트, 오른쪽은 설명과 버튼 */
+  .cta-text { display: contents; }
+  .contact-cta { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 clamp(32px, 5 * var(--u), 80px); }
+  .contact-cta > .cta-text > * { grid-column: 2; justify-self: start; }
+  .contact-cta > .cta-text > .display { grid-area: 1 / 1 / 4 / 2; align-self: start; }
+  .contact-cta .lede { margin-top: .5em; }
+  .contact-cta .direct { grid-row: 3 / 5; align-self: start; padding-bottom: var(--section-y); }
+  .cta-pose { grid-area: 4 / 1; margin-top: clamp(28px, 3 * var(--u), 48px); margin-left: 4px; }
+}
 
 /* ── 좁은 화면: 따로 잡은 정지 구도 ── */
 @media (max-width: 1023px) { .hero-index { display: none; } }
 @media (max-width: 900px) {
-  .hero { --g: var(--type-hero-m); --t-hero: min(27.5 * var(--u), 195px); min-height: 0; padding: clamp(136px, 20 * var(--u), 172px) var(--pad) 48px; }
+  .hero { --g: var(--type-hero-m); --t-hero: min(13.75 * var(--u), 97.5px); min-height: 0; padding: clamp(104px, 15 * var(--u), 132px) var(--pad) 48px; }
   .hero-floor { order: -1; }
   .hero-floor .w1 { display: block; }              /* 두 줄: 'Own' 오른쪽 빈자리에 토스트가 선다 */
   .hero-pose { bottom: var(--seat-b-m); left: var(--seat-x-m); }
@@ -96,20 +111,23 @@
   .hero-foot { margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--ink); gap: 24px 40px; flex-wrap: wrap; }
   .hero-note { font-size: 1.0625rem; }
   .intro, .problem-body { grid-template-columns: minmax(0, 1fr); }
-  .answer, .contact-cta { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
-  .security { grid-template-columns: auto minmax(0, 1fr); gap: 40px; }
+  .contact-cta { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+  .cta-pose { margin-right: calc(4 * var(--u)); }
   .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 36px 40px; }
   .cases > .display, .cases .more { grid-area: auto / 1 / auto / -1; }
   .cases > div { grid-row: auto; }
-  .stage-svg { --t: var(--t-section); }
+  .stage-svg { --t: var(--t-map); }
   .sec-text { font-size: 1.0625rem; margin-top: 20px; }
 }
 @media (max-width: 760px) {
   .answer, .security, .contact-cta, .cases { grid-template-columns: minmax(0, 1fr); }
-  .answer { padding-bottom: 0; }
-  .answer-pose { order: 1; margin-bottom: -3px; }   /* 네 단계 다음, 섹션 아랫선에 선다 */
+  .answer { --gap: 24px; }
+  .answer-pose { margin-top: -84px; margin-right: 0; }   /* 링크 오른쪽 빈자리에서 단계 선을 딛는다 */
   .answer-pose, .cta-pose { justify-self: end; }
+  .cta-pose { margin-top: -72px; margin-right: 0; }      /* 버튼과 메일 주소 오른쪽 */
+  .toast-products { --t: min(74px, (50vw - 30px) * .38); }
+  .security { gap: 20px; }
   .sec-pose { justify-self: start; }                /* 제목 위에 선다 */
   .mods { gap: 28px 20px; }
   .mods .row { gap: 8px; }
@@ -126,7 +144,7 @@
   .hero-pose { transform-origin: 50% 100%; animation: drop-in .8s .7s backwards; }
   .toast-hero .j-arm-r { transform-origin: 993px 688px; animation: hello .8s .7s backwards; }
 }
-@keyframes drop-in { from { transform: translateY(-190%); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 46% { transform: scale(1.12, .84); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 66% { transform: translateY(-9%) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 86% { transform: scale(1.03, .97); } to { transform: none; } }
+@keyframes drop-in { from { transform: translateY(-330%); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 46% { transform: scale(1.12, .84); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 66% { transform: translateY(-9%) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 86% { transform: scale(1.03, .97); } to { transform: none; } }
 @keyframes hello { from, 46% { transform: rotate(-30deg); } 66% { transform: rotate(16deg); } 84% { transform: rotate(-14deg); } to { transform: none; } }
 
 /* ════════ 움직임 (마우스 + 모션 허용) ════════

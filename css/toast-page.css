@@ -2,10 +2,10 @@
  * 제목 시작 위치와 머리 높이를 고정해 페이지를 오갈 때 튀지 않게 한다. */
 
 /* ── 페이지 머리: 토스트가 남색 판의 아랫선에 선다 ── */
-.page-head { background: var(--navy); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 clamp(24px, 4 * var(--u), 72px); min-height: 520px; padding: clamp(136px, 11.5 * var(--u), 176px) var(--pad) 0; overflow: clip; }
-.page-head-text { padding-bottom: clamp(56px, 5 * var(--u), 80px); }
+.page-head { background: var(--navy); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 clamp(24px, 4 * var(--u), 72px); min-height: 440px; padding: clamp(128px, 10 * var(--u), 156px) var(--pad) 0; overflow: clip; }
+.page-head-text { padding-bottom: clamp(48px, 4.4 * var(--u), 68px); }
 .page-head .lede { color: var(--ink); margin-top: 24px; }
-.page-pose { align-self: end; margin: 0 clamp(0px, 3 * var(--u), 56px) -3px 0; }
+.page-pose { align-self: end; margin: 0 clamp(0px, 5 * var(--u), 80px) -2px 0; }
 .page-head .toast-toaster { --p-deep: var(--muted); } /* 남색 바탕에서는 투입구와 발이 묻혀 토스트가 떠 보인다 */
 .page-head + .section { padding-top: clamp(64px, 7 * var(--u), 112px); }
 
@@ -77,7 +77,7 @@
 /* 머리는 오른쪽, 미션은 왼쪽에 토스트가 선다 */
 .mission { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(32px, 5 * var(--u), 88px); align-items: end; padding-bottom: 0; }
 .mission-text { padding-bottom: var(--section-y); }
-.mission-pose { order: -1; margin: 0 0 -3px clamp(0px, 3 * var(--u), 56px); } /* 다음 섹션의 윗선에 선다 */
+.mission-pose { order: -1; margin: 0 0 -2px; } /* 다음 섹션의 윗선에 선다 */
 .mission .group { color: var(--muted); margin: 0 0 14px; }
 .statement { font-family: var(--type-font); font-weight: var(--type-weight); font-size: var(--type-h2); line-height: var(--type-h2-lh); letter-spacing: var(--type-h2-ls); color: var(--type-color); }
 .mission .lede { margin-top: 28px; }
@@ -118,7 +118,7 @@
 /* ── 404 ── */
 /* 머리와 푸터가 맞닿으므로 푸터를 한 단계 띄운다 */
 [data-page="404"] .site-footer { background: var(--navy-2); }
-.nf { min-height: min(100svh, 860px); align-items: end; }
+.nf { min-height: min(72svh, 620px); align-items: end; }
 .nf-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; }
 
 @media (max-width: 1100px) { .gate-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -132,12 +132,13 @@
 }
 @media (max-width: 760px) {
   .page-head { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 112px; }
-  .page-head-text { padding-bottom: 24px; }
+  .page-head-text { padding-bottom: 12px; }
   .page-head .lede { margin-top: 18px; }
   .mission { grid-template-columns: minmax(0, 1fr); }
-  .mission-text { padding-bottom: 32px; }
+  .mission-text { padding-bottom: 24px; }
   .mission-pose { order: 0; justify-self: start; margin-left: 0; }
-  .page-pose { justify-self: end; margin-right: 0; --t-section: 128px; }
+  .page-pose { justify-self: end; margin-right: 0; --t-section: 64px; }
+  .nf .page-pose { margin-top: -52px; } /* 링크 줄 오른쪽 */
   .floors li { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
   .module { grid-template-columns: minmax(0, 1fr); }
   .mod-body { grid-column: auto; }

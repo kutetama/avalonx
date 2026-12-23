@@ -195,9 +195,10 @@ strata = "".join(
     f'<g class="layer" data-layer="{i}"><rect x="-190" y="{1176 + i * 158}" width="1592" height="146" rx="24" fill="var(--p-layer-{i + 1})"/>'
     f'<text x="606" y="{1176 + i * 158 + 103}" text-anchor="middle" font-family="AX Sans, sans-serif" font-weight="800" font-size="84" fill="var(--p-light)">{n}</text></g>'
     for i, n in reversed(list(enumerate(LAYERS))))
-SBOX = "-250 120 1712 1690"
+# 도표의 글자는 그대로 두고 토스트만 바닥선(1163)을 딛고 절반 크기로 선다
+SBOX = "-250 630 1712 1180"
 POSES["stage"] = f'<svg class="toast stage-svg" viewBox="{SBOX}" style="--vb:{SBOX.split()[2]}" aria-hidden="true" focusable="false">{strata}<path d="M-240 1163H1452" stroke="var(--p-ol)" stroke-width="22" stroke-linecap="round"/>' + "".join(
-    f'<g class="scene" data-scene="{i}">{scene(i)}</g>' for i in range(4)) + "</svg>"
+    f'<g class="scene" data-scene="{i}"><g transform="translate(303 581.5) scale(.5)">{scene(i)}</g></g>' for i in range(4)) + "</svg>"
 # 4 한 플랫폼: 토스터에서 튀어나온다
 POSES["toaster"] = svg(TOASTER_BACK + '<clipPath id="c-pop"><rect x="-400" y="-900" width="2000" height="1980"/></clipPath><g clip-path="url(#c-pop)"><g class="j-pop"><g transform="translate(0 -330)">' + toast(arm_r(-14) + arm_l(-14), legs="", shadow=False) + "</g></g></g>" + TOASTER_FRONT, "-20 -200 1250 1370", "toast-toaster")
 # 5 제품: 모듈마다 드는 물건이 바뀐다

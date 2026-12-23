@@ -154,7 +154,10 @@
         await hop(0, { ms: 640, h: 200, from: { x: Math.min(-9.5, off), y: -200 } });
         await hop(1, { ms: 580 });
         await hop(2, { ms: 640, h: 430 });
-      } else await hop(2, { ms: 760, h: 60, from: { x: 3, y: -900 } });
+      } else { // 화면 위쪽 밖에서 내려온다
+        const r = heroSvg.getBoundingClientRect();
+        await hop(2, { ms: 760, h: 60, from: { x: 3, y: -(r.bottom + 20) * 1190 / r.height } });
+      }
       await wave();
       busy = false;
       left = 4;
@@ -264,9 +267,9 @@
     const span = track.clientWidth - walker.offsetWidth;
     const gap = goal - shown;
     const done = Math.abs(gap) < 0.6;
-    shown = done ? goal : shown + Math.sign(gap) * Math.min(Math.abs(gap) * 0.14, 15);
+    shown = done ? goal : shown + Math.sign(gap) * Math.min(Math.abs(gap) * 0.14, 9);
     walker.style.setProperty('--x', `${shown.toFixed(1)}px`);
-    const swing = done ? 0 : Math.sin(shown / 26);
+    const swing = done ? 0 : Math.sin(shown / 15);
     legL.style.transform = `rotate(${(swing * 26).toFixed(1)}deg)`;
     legR.style.transform = `rotate(${(-swing * 26).toFixed(1)}deg)`;
     bodyG.style.transform = `translateY(${(-Math.abs(swing) * 42).toFixed(1)}px) rotate(${(swing * 5).toFixed(1)}deg)`;
