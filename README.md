@@ -5,6 +5,7 @@ AvalonX 회사 홈페이지. 빌드 없는 정적 HTML이며 Cloudflare Pages가
 | 페이지 | 파일 |
 | --- | --- |
 | / | index.html |
+| /business | business.html |
 | /toaster | toaster.html |
 | /security | security.html |
 | /about | about.html |

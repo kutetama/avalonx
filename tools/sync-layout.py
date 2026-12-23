@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261223b"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신. toast.css의 서체 URL에도 반영된다)
+VERSION = "20261223c"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신. toast.css의 서체 URL에도 반영된다)
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8YSG744"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>"""
@@ -39,7 +39,7 @@ def assets(page: str) -> str:
 """ + GTAG
 
 
-NAV = [("toaster", "/toaster", "Toaster"), ("security", "/security", "보안·구축"), ("about", "/about", "회사")]
+NAV = [("business", "/business", "사업 영역"), ("toaster", "/toaster", "Toaster"), ("security", "/security", "보안·구축"), ("about", "/about", "회사")]
 # (앵커, 이름). 앵커는 밖에서 걸린 링크가 있어 옛 이름 그대로 둔다
 PRODUCTS = [("agent", "TOASTER AGENT"), ("evaluation-center", "TOASTER EVALUATION"), ("ai-monitoring", "TOASTER MONITORING"), ("data-studio", "TOASTER DATASET"), ("knowledge", "TOASTER KNOWLEDGE"), ("training-center", "TOASTER TRAINING"), ("ai-gateway", "TOASTER GATEWAY")]
 
@@ -71,7 +71,7 @@ def _footer(products) -> str:
     <img class="footer-mark" src="/assets/brand/avalonx-wordmark-on-dark.svg" width="681" height="98" alt="AvalonX">
     <div class="footer-cols">
       <div><h2>AvalonX</h2><ul><li><a href="/about">아발론엑스</a></li><li><a href="mailto:homepage@avalonx.kr">homepage@avalonx.kr</a></li><li><address>서울특별시 강남구 언주로 535 11층</address></li></ul></div>
-      <div><h2>메뉴</h2><ul><li><a href="/toaster">Toaster</a></li><li><a href="/security">보안·구축</a></li><li><a href="/about">회사</a></li><li><a href="/contact">도입 문의</a></li></ul></div>
+      <div><h2>메뉴</h2><ul><li><a href="/business">사업 영역</a></li><li><a href="/toaster">Toaster</a></li><li><a href="/security">보안·구축</a></li><li><a href="/about">회사</a></li><li><a href="/contact">도입 문의</a></li></ul></div>
       <div><h2>Toaster</h2><ul>{prods}</ul></div>
     </div>
   </div>

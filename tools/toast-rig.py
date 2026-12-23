@@ -205,6 +205,7 @@ POSES["toaster"] = svg(TOASTER_BACK + '<clipPath id="c-pop"><rect x="-400" y="-9
 PRODUCTS = [("agent", LAPTOP), ("evaluation", CLIPBOARD), ("monitoring", GAUGE), ("dataset", DATABOX), ("knowledge", BOOK), ("training", DUMBBELL), ("gateway", FUNNEL)]
 POSES["products"] = svg(toast(front="".join(held(p, n) for n, p in PRODUCTS) + HANDS), "46 150 1120 1040", "toast-products")
 # 7 보안 페이지의 소유 조건, 회사 머리: 팔을 든다
+POSES["agent"] = svg(toast(front=held(dict(PRODUCTS)["agent"]) + HANDS, f=face("happy", "smile")), "46 150 1120 1040", "toast-agent")
 POSES["proud"] = svg(toast(arm_r(6), fist_l(), f=face("happy", "open")), "80 150 1140 1022")
 # 8 보안: 서버 앞을 방패로 막는다. 뾰족한 공(BAD)은 움직일 때만 보인다
 BAD = "".join(f'<g class="j-bad" style="--i:{i}"><g transform="translate(262 {y})"><path d="' + "M" + "L".join(f"{(78 if k % 2 else 44) * math.cos(k * math.pi / 8):.0f} {(78 if k % 2 else 44) * math.sin(k * math.pi / 8):.0f}" for k in range(16)) + f'Z" fill="var(--p-bad)" stroke="var(--p-light)" stroke-width="9" stroke-linejoin="round"/></g></g>' for i, y in enumerate((800, 900, 760)))
