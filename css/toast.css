@@ -289,4 +289,13 @@ address { font-style: normal; }
   .walker .j-leg-r { transform-origin: 780px 960px; }
 }
 
+/* 인쇄: 아직 화면에 나오지 않아 등장 전 자세로 기다리는 제목·목록·토스트도 완성된 모습으로 찍는다 */
+@media print {
+  .rich *, .rich *::before { transition: none !important; animation: none !important; }
+  .rich :is(.ln > span, .deal > *, .hero-desc, .hero-foot, .giant span, .page-pose), .rich .pose:is(.wait, .in) :is(.j-toast, .j-pop, .j-shield, .j-lever, .j-arm-l, .j-arm-r, .j-fist-l, .j-fist-r, .j-shadow), .rich .hug-pose .prop { transform: none !important; opacity: 1 !important; visibility: visible !important; }
+  .rich .flow::before { transform: none !important; }
+  .rich .stage .layer, .rich .prob { transform: none !important; opacity: 1 !important; }
+  .rich .hero .hero-pose { visibility: visible !important; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; } }
