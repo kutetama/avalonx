@@ -1,8 +1,8 @@
 /* AvalonX 토스트 디자인 — 모든 페이지 공통: 토큰, 글자, 헤더, 푸터, 함께 쓰는 부품과 움직임
  * 홈 전용은 toast-home.css, 나머지 페이지는 toast-page.css.
  */
-@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261223c") format("woff2"); font-weight: 45 920; font-display: swap; }
-@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261223c") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261223d") format("woff2"); font-weight: 45 920; font-display: swap; }
+@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261223d") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root {
   color-scheme: light;

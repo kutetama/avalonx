@@ -96,6 +96,7 @@
 .page-head .walker-pose .carry[data-carry="0"] { display: inline; } /* 돋보기: 남색 위에서 가장 잘 보인다 */
 .area-ops { padding-bottom: clamp(56px, 5 * var(--u), 80px); }
 .area-ops .lede { margin-top: 20px; }
+.area-ops .lede + .lede { margin-top: 12px; }
 .ops { margin: 32px 0 24px; border-top: 4px solid var(--ink); }
 .ops li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 4px 32px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .ops h3 { font-family: var(--type-sub); font-weight: 800; font-size: 1.375rem; letter-spacing: -.025em; }
