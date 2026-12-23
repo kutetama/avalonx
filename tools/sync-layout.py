@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261223g"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신. toast.css의 서체 URL에도 반영된다)
+VERSION = "20261223h"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신. toast.css의 서체 URL에도 반영된다)
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8YSG744"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>"""
@@ -26,6 +26,7 @@ GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8Y
 
 def assets(page: str) -> str:
     css = "toast-home.css" if page == "home" else "toast-page.css"
+    # js: 좁은 화면의 메뉴를 처음부터 접어 그린다. main.js가 실행되지 않으면 풀어서 메뉴를 펼쳐 둔다
     # rich: 마우스 + 모션 허용일 때만 움직인다. toast.js가 4초 안에 안 뜨면 정지 화면으로 돌린다
     return f"""<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/ax-sans.woff2?v={VERSION}" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@ def assets(page: str) -> str:
 <link rel="preload" href="/assets/img/toast/body.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="/css/toast.css?v={VERSION}">
 <link rel="stylesheet" href="/css/{css}?v={VERSION}">
-<script>if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){{document.documentElement.classList.add('rich');setTimeout(function(){{if(!window.toastReady)document.documentElement.classList.remove('rich')}},4000)}}</script>
+<script>(function(d){{d.classList.add('js');function check(){{if(!window.menuReady)d.classList.remove('js')}}document.addEventListener('DOMContentLoaded',check);setTimeout(check,4000)}})(document.documentElement);if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){{document.documentElement.classList.add('rich');setTimeout(function(){{if(!window.toastReady)document.documentElement.classList.remove('rich')}},4000)}}</script>
 <script src="/js/main.js?v={VERSION}" defer></script>
 <script src="/js/toast.js?v={VERSION}" defer></script>
 """ + GTAG

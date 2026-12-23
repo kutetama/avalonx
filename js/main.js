@@ -5,7 +5,7 @@
   const menu = document.querySelector('.site-nav');
   if (!toggle || !menu) return;
   toggle.hidden = false;
-  document.documentElement.classList.add('js');
+  document.documentElement.classList.add('js'); // head에서 미리 붙인다. 늦게 받아 풀린 뒤라면 여기서 다시 붙는다
   const small = matchMedia('(max-width: 1023px)');
   const setMenu = (open, restoreFocus = false) => {
     menu.classList.toggle('is-open', open);
@@ -18,6 +18,7 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false, true); });
   small.addEventListener('change', () => setMenu(false));
+  window.menuReady = true; // 이 표시가 없으면 head의 스크립트가 js를 풀어 메뉴를 펼쳐 둔다
 })();
 
 (() => {
