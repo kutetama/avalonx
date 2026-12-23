@@ -88,10 +88,11 @@
 .area-model .area-foot { margin-top: 0; padding-top: 14px; border-top: 4px solid var(--ink); justify-content: space-between; }
 .area-agent { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5 * var(--u), 88px); }
 .area-agent .lede { margin-top: 24px; }
-.area-jobs { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
-.area-jobs .group { margin: 0 0 12px; }
-.area-jobs li { font-family: var(--type-font); font-weight: 800; font-size: clamp(1.375rem, 1.1rem + .9 * var(--u), 1.875rem); letter-spacing: -.025em; line-height: 1.6; color: var(--d-ink); }
-.area-jobs .pose { margin-bottom: calc(-2px - clamp(76px, 6.4 * var(--u), 104px)); } /* 다음 섹션의 윗선에 선다 */
+.area-made { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.area-made .keep { display: block; }
+.area-made .keep b { display: block; margin: 6px 0 12px; font-size: clamp(1.75rem, 1.2rem + 1.5 * var(--u), 2.5rem); line-height: 1.3; }
+.area-made .area-mods { margin-top: 12px; }
+.area-made .pose { margin-bottom: calc(-2px - clamp(76px, 6.4 * var(--u), 104px)); } /* 다음 섹션의 윗선에 선다 */
 .page-head .walker-pose .carry { display: none; }
 .page-head .walker-pose .carry[data-carry="0"] { display: inline; } /* 돋보기: 남색 위에서 가장 잘 보인다 */
 .area-ops { padding-bottom: clamp(56px, 5 * var(--u), 80px); }
@@ -192,9 +193,10 @@
 
 @media (max-width: 480px) {
   .area .pass { flex-wrap: nowrap; gap: 8px; padding-inline: 14px; white-space: nowrap; }
-  .area-jobs { gap: 8px; }
-  .area-jobs li { white-space: nowrap; }
-  .area-jobs .pose { margin: 0 20px calc(22px - clamp(76px, 6.4 * var(--u), 104px)) 0; } /* 이름표 위에 선다 */
+  .area-made { gap: 8px; }
+  .area-made > div:first-child { min-width: 0; flex: 1; }
+  .area-made p { white-space: nowrap; }
+  .area-made .pose { margin: 0 20px calc(22px - clamp(76px, 6.4 * var(--u), 104px)) 0; } /* 이름표 위에 선다 */
 }
 
 /* ── 움직임(마우스 + 모션 허용): 머리의 토스트가 한 번 들어온다. 포즈별 동작은 toast.css ── */

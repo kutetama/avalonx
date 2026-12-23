@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261223f"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신. toast.css의 서체 URL에도 반영된다)
+VERSION = "20261223g"  # CSS·JS·서체를 바꾸면 올린다 (캐시 갱신. toast.css의 서체 URL에도 반영된다)
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PF8YSG744"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0PF8YSG744');</script>"""
