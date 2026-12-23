@@ -17,11 +17,11 @@
 .hero-index a { font-weight: 700; font-size: 1rem; line-height: 1.75; text-underline-offset: 5px; }
 .hero-index a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* ── 선언: 글만 둔다. 첫 화면과 네 가지 기반의 토스트 사이에서 눈이 쉬는 자리 ── */
+/* ── 선언: 글만 둔다. 첫 화면과 세 가지 기반의 토스트 사이에서 눈이 쉬는 자리 ── */
 .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(32px, 5 * var(--u), 96px); align-items: end; }
 .intro .lede { border-top: 4px solid var(--ink); padding-top: 24px; }
 
-/* ── 왜 지금: 바닥 위에는 토스트, 아래에는 네 가지 기반 ── */
+/* ── 왜 지금: 바닥 위에는 토스트, 아래에는 세 가지 기반과 인프라. 인프라는 이미 갖춰진 바탕이라 테두리만 그리고 처음부터 보인다 ── */
 .problem { background: var(--bg-2); }
 .problem-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(40px, 6 * var(--u), 112px); align-items: end; }
 .problem-head { display: grid; gap: 20px; }
@@ -29,11 +29,14 @@
 .stage { margin-top: clamp(28px, 3 * var(--u), 48px); }
 .stage-svg { --t: min(var(--t-map), 22.5svh); overflow: visible; }
 .scene { visibility: hidden; }
-.stage[data-step="0"] [data-scene="0"], .stage[data-step="1"] [data-scene="1"], .stage[data-step="2"] [data-scene="2"], .stage[data-step="3"] [data-scene="3"] { visibility: visible; }
+.stage[data-step="0"] [data-scene="0"], .stage[data-step="1"] [data-scene="1"], .stage[data-step="2"] [data-scene="2"] { visibility: visible; }
 .probs { display: grid; gap: clamp(28px, 3 * var(--u), 44px); }
 .prob { max-width: 32rem; }
 .prob h3 { font-family: var(--type-sub); font-weight: 800; letter-spacing: -.025em; font-size: clamp(1.5rem, 1.1rem + 1.4 * var(--u), 2.375rem); line-height: 1.25; margin-bottom: 10px; }
 .prob p { color: var(--body); font-size: 1.125rem; }
+.prob-site { border-top: 2px solid var(--line); padding-top: clamp(20px, 2 * var(--u), 28px); }
+.prob-site h3 { font-size: 1.25rem; margin-bottom: 4px; color: var(--body); }
+.prob-site p { font-size: 1.0625rem; }
 
 /* ── 한 플랫폼: 토스터가 네 단계의 선 위에 놓인다 ── */
 .answer { background: var(--yellow); display: grid; --gap: clamp(28px, 2.8 * var(--u), 44px); grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap) clamp(32px, 5 * var(--u), 96px); align-items: end; padding-block: clamp(56px, 6 * var(--u), 96px); overflow: hidden; }
@@ -186,9 +189,9 @@
 @keyframes fall { from { transform: translateY(-1000px) rotate(80deg); opacity: 0; } 30% { opacity: 1; } }
 .rich .layer { transition: transform .55s .12s var(--hop), opacity .12s .12s; }
 .rich .layer rect, .rich .layer text { transition: fill .25s; }
-.rich .stage[data-step="0"] .layer:not([data-layer="0"]), .rich .stage[data-step="1"] .layer:is([data-layer="2"], [data-layer="3"]), .rich .stage[data-step="2"] .layer[data-layer="3"] { transform: translateY(-158px); opacity: 0; }
-.rich .stage[data-step="0"] [data-layer="0"] rect, .rich .stage[data-step="1"] [data-layer="1"] rect, .rich .stage[data-step="2"] [data-layer="2"] rect, .rich .stage[data-step="3"] [data-layer="3"] rect { fill: var(--yellow); }
-.rich .stage[data-step="0"] [data-layer="0"] text, .rich .stage[data-step="1"] [data-layer="1"] text, .rich .stage[data-step="2"] [data-layer="2"] text, .rich .stage[data-step="3"] [data-layer="3"] text { fill: var(--navy); }
+.rich .stage[data-step="0"] .layer:is([data-layer="1"], [data-layer="2"]), .rich .stage[data-step="1"] .layer[data-layer="2"] { transform: translateY(-158px); opacity: 0; }
+.rich .stage[data-step="0"] [data-layer="0"] rect, .rich .stage[data-step="1"] [data-layer="1"] rect, .rich .stage[data-step="2"] [data-layer="2"] rect { fill: var(--yellow); }
+.rich .stage[data-step="0"] [data-layer="0"] text, .rich .stage[data-step="1"] [data-layer="1"] text, .rich .stage[data-step="2"] [data-layer="2"] text { fill: var(--navy); }
 
 /* 일곱 모듈: 새 물건이 떨어지고 토스트가 뛰어 받는다 */
 .rich .toast-products .prop.show { display: block; animation: hold .5s both; }
@@ -213,9 +216,9 @@
 
 /* 두 단 구도에서만: 그림은 붙어 있고 글이 지나간다 */
 @media (min-width: 901px) {
-  /* 네 가지 기반: 네 항목이 왼쪽 그림 열과 같은 높이에 고르게 선다. 간격을 화면 높이(svh)에 묶지 않는다 */
+  /* 세 가지 기반과 인프라: 네 항목이 왼쪽 그림 열과 같은 높이에 고르게 선다. 간격을 화면 높이(svh)에 묶지 않는다 */
   .rich .problem-body { align-items: stretch; }
   .rich .probs { align-content: space-between; }
   .rich .prob { max-width: min(32rem, 100% - 28px); transition: opacity .3s, transform .45s var(--ease); }
-  .rich .prob:not(.on) { opacity: .76; transform: translateX(28px); }
+  .rich .prob:not(.on, .prob-site) { opacity: .76; transform: translateX(28px); }
 }

@@ -20,7 +20,7 @@
 .dark .row:hover .name { color: inherit; }
 .others { margin-top: 20px; color: var(--d-body); }
 
-/* ── 제품: 네 가지 기반 ── */
+/* ── 제품: 세 가지 기반. 인프라는 이미 갖춰진 바탕이라 테두리만 그린다 ── */
 .plan { background: var(--bg-2); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5 * var(--u), 88px); align-items: center; }
 .plan .lede { margin-top: 24px; }
 .floors { display: grid; gap: 6px; }
@@ -28,7 +28,9 @@
 .floors li:nth-child(3) { background: var(--floor-3); }
 .floors li:nth-child(4) { background: var(--floor-4); }
 .floors li:nth-child(5) { background: var(--floor-5); }
-.floors li:nth-child(6) { background: var(--floor-6); }
+.floors .fl-site { margin-top: 10px; color: var(--ink); background: none; box-shadow: inset 0 0 0 2px var(--d-muted); }
+.fl-where { display: grid; }
+.fl-where span + span { font-size: 1rem; color: var(--body); }
 .floors .fl-top { color: var(--ink); background: var(--yellow); }
 .fl-name { font-weight: 700; }
 .fl-mods { display: flex; flex-wrap: wrap; gap: 2px 22px; font-family: var(--type-font); font-weight: 800; letter-spacing: -.02em; font-size: 1.1875rem; }

@@ -1,8 +1,8 @@
 /* AvalonX 토스트 디자인 — 모든 페이지 공통: 토큰, 글자, 헤더, 푸터, 함께 쓰는 부품과 움직임
  * 홈 전용은 toast-home.css, 나머지 페이지는 toast-page.css.
  */
-@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261223h") format("woff2"); font-weight: 45 920; font-display: swap; }
-@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261223h") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "AX Sans"; src: url("/assets/fonts/ax-sans.woff2?v=20261223i") format("woff2"); font-weight: 45 920; font-display: swap; }
+@font-face { font-family: "AX Heading"; src: url("/assets/fonts/ax-heading-800.woff2?v=20261223i") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -17,14 +17,14 @@
   /* 역할 */
   --ink: var(--navy); --title: var(--navy);
   --btn: var(--navy); --btn-hover: var(--link); --on-btn: var(--d-ink);
-  --floor-2: var(--muted); --floor-3: var(--body); --floor-4: var(--navy-3); --floor-5: var(--navy-2); --floor-6: var(--navy); /* 제품 페이지 기반 도표 */
+  --floor-2: var(--muted); --floor-3: var(--body); --floor-4: var(--navy-3); --floor-5: var(--navy-2); /* 제품 페이지 기반 도표 */
   /* 소품 그림(tools/toast-rig.py가 그린다). 토스트 몸·얼굴 색은 그림에 들어 있어 여기 없다 */
   --p-ol: var(--navy); --p-ol-dark: var(--d-muted); /* 외곽선: 기본, 어두운 섹션 */
   --p-paper-1: var(--bg); --p-paper-2: var(--bg-2); --p-text: var(--d-muted); --p-fold: var(--line);
   --p-steel-1: var(--d-ink); --p-steel-2: var(--d-body); --p-steel-3: var(--d-muted); --p-rim: var(--d-ink); --p-pin: var(--d-body);
   --p-navy-1: var(--navy-3); --p-navy-2: var(--navy-2); --p-navy-3: var(--navy); --p-deep: var(--navy); --p-dim: var(--muted);
   --p-main: var(--navy-3); --p-main-2: var(--navy); --p-yellow: var(--yellow); --p-box: var(--sky); --p-bad: var(--pink); --p-light: var(--bg);
-  --p-layer-1: var(--muted); --p-layer-2: var(--navy-3); --p-layer-3: var(--navy-2); --p-layer-4: var(--navy);
+  --p-layer-1: var(--muted); --p-layer-2: var(--navy-3); --p-layer-3: var(--navy-2); --p-site: var(--bg); --p-site-line: var(--d-muted);
 
   --font-sans: "AX Sans", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 
@@ -67,7 +67,7 @@
   --t-hero: min(8.7 * var(--u), 14svh, 140px);
   --t-section: clamp(84px, 7.1 * var(--u), 112px);
   --t-guide: clamp(52px, 4.3 * var(--u), 68px);
-  --t-map: clamp(168px, 14.2 * var(--u), 224px); /* 네 가지 기반 도표. 글자가 들어 있어 토스트와 따로 정한다 */
+  --t-map: clamp(168px, 14.2 * var(--u), 224px); /* 기반 도표. 글자가 들어 있어 토스트와 따로 정한다 */
   --ease: cubic-bezier(.2, .8, .2, 1);
   --hop: cubic-bezier(.3, 1.5, .5, 1);
 }

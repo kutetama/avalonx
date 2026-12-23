@@ -217,7 +217,7 @@
 
   // ── 스크롤 위치에 따라 바뀌는 것들 ──
   const stage = $('.stage');
-  const probs = $$('.prob');
+  const probs = $$('.prob:not(.prob-site)'); // 인프라는 이미 있는 바탕이라 차례로 켜지 않는다
   // 일곱 모듈: 가리킨 모듈에 맞는 물건을 든다
   const mods = { rows: $$('.products .row'), svg: $('.toast-products'), hovering: false };
   const track = $('.track');
@@ -244,7 +244,7 @@
       for (const ev of ['pointerleave', 'blur']) r.addEventListener(ev, () => { mods.hovering = false; });
     });
   }
-  // 그림이 보이면 한 바퀴를 차례로 보여 준다. 네 가지 기반은 좁은 창에서만(넓은 창에서는 스크롤이 켠다)
+  // 그림이 보이면 한 바퀴를 차례로 보여 준다. 기반 도표는 좁은 창에서만(넓은 창에서는 스크롤이 켠다)
   const reel = (el, count, ms, show, skip) => {
     if (!el) return;
     let timer = 0;
@@ -256,7 +256,7 @@
       timer = setInterval(() => { i += 1; if (i >= count) clearInterval(timer); else show(i); }, ms);
     }, { threshold: [0, 0.6] }).observe(el);
   };
-  reel(stage, 4, 1100, dig, () => wide.matches);
+  reel(stage, 3, 1100, dig, () => wide.matches);
   reel(mods.svg, mods.rows.length, 1000, i => { if (!mods.hovering) hold(i); }, () => false);
 
   let stepNow = -1;
@@ -292,7 +292,7 @@
     const vh = innerHeight;
     if (wide.matches) {
       if (stage && probs.length) {
-        // 그림이 다 보이면 시작해, 그림이 위로 나가기 전에 네 가지 기반을 차례로 켠다
+        // 그림이 다 보이면 시작해, 그림이 위로 나가기 전에 세 가지 기반을 차례로 켠다
         const r = stage.getBoundingClientRect();
         const every = Math.max(60, Math.min(160, (vh - r.height) * 0.3));
         const i = Math.max(0, Math.min(probs.length - 1, Math.floor((vh - r.bottom) / every)));

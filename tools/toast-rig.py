@@ -171,7 +171,7 @@ POSES["hero"] = svg(RAYS + CRUMBS + toast(arm_r(), fist_l(), WALK, -11.3, shadow
 POSES["hug"] = svg(toast(front=f'<g class="prop">{server(386, 690)}</g>' + fist_l(112, 60, -26) + fist_r(112, 60, -26), f=face("happy", "smile")), "110 150 1000 1040")
 
 
-# 3 왜 지금: 바닥 위에는 에이전트(토스트), 아래에는 보이지 않는 네 가지 기반
+# 3 왜 지금: 바닥 위에는 에이전트(토스트), 아래에는 보이지 않는 세 가지 기반, 맨 밑은 이미 갖춰진 인프라
 LAYERS = ["AI 운영 체계", "AI 데이터", "모델 학습·서빙", "인프라"]
 
 
@@ -183,22 +183,26 @@ def scene(i):
         docs = "".join(f'<g transform="translate({x} {y}) rotate({r})"><g class="j-doc" style="--i:{k}">{paper()}</g></g>' for k, (x, y, r) in enumerate(pile))
         mag = f'<g class="prop"><g transform="translate(530 560) rotate(16) scale(1.02)">{magnifier()}</g></g>'
         return docs + toast(front=mag + fist_l(180, 90, -40) + fist_r(), f=face("", "hm", 0, 6), shadow=False)
-    if i == 2:  # 갖출 도구가 손을 넘친다
-        t = [(130, 290, -20, WRENCH), (400, 120, 12, PLUG), (680, 88, 0, CUBE), (950, 150, -8, gear()), (1190, 340, 24, WRENCH)]
-        items = "".join(f'<g transform="translate({x} {y}) rotate({r})"><g class="j-tool" style="--i:{k}">{p}</g></g>' for k, (x, y, r, p) in enumerate(t))
-        return toast(arm_r(-8) + arm_l(-8), f=face("squint", "oh"), shadow=False) + items
-    # 서버를 혼자 들어 올린다
-    return toast(front=f'<g class="prop">{server(366, 700, 480, 320)}</g>' + fist_l(92, 90, -20) + fist_r(92, 90, -20), f=face("squint", "oh"), shadow=False)
+    # 갖출 도구가 손을 넘친다
+    t = [(130, 290, -20, WRENCH), (400, 120, 12, PLUG), (680, 88, 0, CUBE), (950, 150, -8, gear()), (1190, 340, 24, WRENCH)]
+    items = "".join(f'<g transform="translate({x} {y}) rotate({r})"><g class="j-tool" style="--i:{k}">{p}</g></g>' for k, (x, y, r, p) in enumerate(t))
+    return toast(arm_r(-8) + arm_l(-8), f=face("squint", "oh"), shadow=False) + items
 
 
-strata = "".join(
-    f'<g class="layer" data-layer="{i}"><rect x="-190" y="{1176 + i * 158}" width="1592" height="146" rx="24" fill="var(--p-layer-{i + 1})"/>'
-    f'<text x="606" y="{1176 + i * 158 + 103}" text-anchor="middle" font-family="AX Sans, sans-serif" font-weight="800" font-size="84" fill="var(--p-light)">{n}</text></g>'
-    for i, n in reversed(list(enumerate(LAYERS))))
+def layer(i, n):
+    y = 1176 + i * 158
+    site = n == "인프라"  # 이미 갖춰진 바탕. 색을 채우지 않고 테두리만 그린다
+    box = (f'<rect x="-185" y="{y + 5}" width="1582" height="136" rx="20" fill="var(--p-site)" stroke="var(--p-site-line)" stroke-width="10"/>' if site
+           else f'<rect x="-190" y="{y}" width="1592" height="146" rx="24" fill="var(--p-layer-{i + 1})"/>')
+    return (f'<g class="layer" data-layer="{i}">{box}<text x="606" y="{y + 103}" text-anchor="middle" font-family="AX Sans, sans-serif" '
+            f'font-weight="800" font-size="84" fill="var({"--p-ol" if site else "--p-light"})">{n}</text></g>')
+
+
+strata = "".join(layer(i, n) for i, n in reversed(list(enumerate(LAYERS))))
 # 도표의 글자는 그대로 두고 토스트만 바닥선(1163)을 딛고 절반 크기로 선다
 SBOX = "-250 630 1712 1180"
 POSES["stage"] = f'<svg class="toast stage-svg" viewBox="{SBOX}" style="--vb:{SBOX.split()[2]}" aria-hidden="true" focusable="false">{strata}<path d="M-240 1163H1452" stroke="var(--p-ol)" stroke-width="22" stroke-linecap="round"/>' + "".join(
-    f'<g class="scene" data-scene="{i}"><g transform="translate(303 581.5) scale(.5)">{scene(i)}</g></g>' for i in range(4)) + "</svg>"
+    f'<g class="scene" data-scene="{i}"><g transform="translate(303 581.5) scale(.5)">{scene(i)}</g></g>' for i in range(3)) + "</svg>"
 # 4 한 플랫폼: 토스터에서 튀어나온다
 POSES["toaster"] = svg(TOASTER_BACK + '<clipPath id="c-pop"><rect x="-400" y="-900" width="2000" height="1980"/></clipPath><g clip-path="url(#c-pop)"><g class="j-pop"><g transform="translate(0 -330)">' + toast(arm_r(-14) + arm_l(-14), legs="", shadow=False) + "</g></g></g>" + TOASTER_FRONT, "-20 -200 1250 1370", "toast-toaster")
 # 5 제품: 모듈마다 드는 물건이 바뀐다
